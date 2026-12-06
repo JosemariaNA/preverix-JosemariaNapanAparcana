@@ -1,0 +1,44 @@
+# --- Variables de entorno y credenciales sensibles ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+config/secrets.php
+credentials.json
+
+# --- Dependencias (PHP / Node) ---
+/vendor/
+/node_modules/
+
+# --- Logs y archivos temporales ---
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+/logs/
+/tmp/
+/temp/
+/cache/
+
+# --- XAMPP / Apache / PHP local ---
+.htaccess.bak
+php_error.log
+error_log
+access_log
+*.sql
+*.sqlite
+*.db
+
+# --- Editores e IDEs ---
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# --- Archivos del Sistema Operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
