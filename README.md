@@ -1,7 +1,7 @@
 # PREVERIX PMV — Motor de Inteligencia Comercial B2B
 
 **Equipo:** PREVERIX (Repositorio `preverix-JosemariaNapanAparcana`)  
-**Integrantes:** Josemaria Napan Aparcana *(completar si hay integrantes adicionales)*
+**Integrantes:** Josemaria Napan Aparcana
 
 ## Descripción del PMV
 
