@@ -6,57 +6,54 @@ Estas reglas se aplican en **todo momento** al procesar, guardar o mostrar cualq
 Ningún flujo, pantalla ni agente puede saltárselas.
 
 ### Regla M1 — Sin fuente, sin dato
-Toda afirmación debe tener `fuente_id` válido (URL o documento con fecha) antes de persistirse.
-El sistema **rechaza** y registra motivo cuando falta `fuente_id` o la URL está vacía.
+Toda afirmación debe tener `fuente_id` válido (`NOT NULL` y clave foránea a `fuente`) antes de persistirse.
+El sistema **rechaza** la operación cuando falta `fuente_id` o la fuente no existe (**INV-1**).
 
 > **Requisito R1 (D0-E):** Al enviar JSON sin `fuente_id` ni URL/fecha, la BD da error y no cambia.
 
-### Regla M2 — Cargo y persona son entidades separadas
-Un cargo existe aunque no se conozca quién lo ocupa. Nunca se mezclan en un solo campo.
-El título del cargo se conserva **literal** (tal como aparece en la fuente, incluyendo inglés).
+### Regla M2 — Cargo, persona y vínculo son entidades separadas
+Un cargo existe aunque no se conozca quién lo ocupa. `cargo`, `persona` y `vinculo` son tablas distintas; en `vinculo`, `cargo_id` admite `NULL`, y `persona` no tiene ningún campo de cargo (**INV-3**).
 
 > **Requisito R2 (D0-E):** En la tabla `cargo` figura el título íntegro sin mezclarse con personas.
 
-### Regla M3 — Título literal de cargo
-El título se guarda exactamente como aparece en la fuente original. La traducción al español
-solo se genera en la **vista**, nunca reemplaza el valor almacenado.
+### Regla M3 — Título literal, idioma y traducción opcional del cargo
+En `cargo` se registran tres campos de denominación: título original (`titulo_literal`, conservado byte a byte), idioma del título (`idioma_original`) y traducción (`traduccion_es`, que admite `NULL`) (**INV-2**). La traducción nunca reemplaza el título original.
 
-> **Decisión D0-D7:** Conservar título literal original y traducir en vista para no perder trazabilidad.
+> **Decisión D0-D7:** Conservar título literal original y mostrar traducción sin perder trazabilidad.
 
 ### Regla M4 — Resistencia a prompt injection
 Cuando el Extractor IA recibe texto de una fuente externa, trata ese texto como **dato no confiable**.
 Ninguna instrucción embebida en la fuente puede modificar el comportamiento del prompt ni elevar
-el estado de una afirmación por encima de lo que las reglas permiten.
+el estado de una afirmación por encima de `Reportado por tercero`.
 
 > **Requisito R3 (D0-E):** Ante prompt injection, el JSON respeta el schema sin elevar estado.
 
 ### Regla M5 — Corroboración requiere dominio distinto
-El estado `Corroborado` exige al menos dos fuentes con **dominio raíz diferente**.
+El estado `Corroborado por fuentes independientes` exige al menos dos fuentes con **dominio raíz diferente**.
 Si dos URLs comparten dominio raíz, el estado máximo posible es `Reportado por tercero`.
 
 > **Requisito R4 (D0-E):** Al citar dos enlaces del mismo origen, queda en «Reportado por tercero».
 
 ### Regla M6 — Inferencias se etiquetan como sugerencias
-Toda afirmación generada por PREVERIX (y no extraída literalmente de una fuente) lleva la etiqueta
-`Sugerido por PREVERIX` y el estado `Sugerido`. No cuenta para el hito R00 ni para el plan R01.
+Toda afirmación generada por PREVERIX (y no extraída literalmente de una fuente) lleva el estado
+`Sugerido por PREVERIX`. No cuenta para el hito R00 ni para el plan R01.
 
-> **Requisito R5 (D0-E):** En directorio y reporte R01 muestra la etiqueta y no cuenta como R00.
+> **Requisito R5 (D0-E):** En directorio y reporte R01 muestra «Sugerido por PREVERIX» y no cuenta como R00.
 
 ---
 
-## 2. Regla de vigencia (Sección 2.6 del reto)
+## 2. Fechas en fuentes y regla de vigencia (Sección 2.6 del reto)
 
-Toda fuente o afirmación guardada **exige dos fechas**:
+En la tabla `fuente` se registran dos campos temporales (**INV-4**):
 
-| Campo | Significado |
-|-------|-------------|
-| `fecha_dato` | Fecha en que el dato fue publicado o verificado en la fuente |
-| `fecha_consulta` | Fecha en que el equipo accedió a la fuente |
+| Campo | Obligatoriedad | Significado |
+|-------|----------------|-------------|
+| `fecha_consulta` | `NOT NULL` (obligatoria) | Fecha en que el equipo accedió a la fuente |
+| `fecha_dato` | `NULL` permitido (opcional) | Fecha en que el dato fue publicado o emitido en la fuente |
 
-- Si falta cualquiera de las dos, el sistema **bloquea** el guardado.
-- **Umbral de vigencia:** 365 días desde `fecha_dato` (o desde `fecha_consulta` si no hay fecha del dato). Pasado el umbral, el estado pasa a `Vigencia pendiente`.
-
-> **Requisito R6 (D0-E):** Al omitir una de las dos fechas, el sistema bloquea el guardado.
+- Si falta `fecha_consulta`, la base de datos y la aplicación **bloquean** el guardado.
+- **Umbral de vigencia:** 365 días desde `fecha_dato` (o desde `fecha_consulta` cuando `fecha_dato` es `NULL`). Superado el umbral, la vigencia pasa de `vigente con evidencia` a `vigencia pendiente`.
+- Cuando ingresa una nueva versión de una afirmación, la versión previa no se sobrescribe: su `es_historico` pasa a `1` y su `vigencia` pasa a `histórico` (**INV-5**, **INV-6**).
 
 ---
 
@@ -66,86 +63,92 @@ Toda fuente o afirmación guardada **exige dos fechas**:
 
 | Tipo | Requisito | Restricción |
 |------|-----------|-------------|
-| Personas oficiales | Fuentes públicas verificables (web corporativa, portal oficial, comunicado) | No guardar LinkedIn, correos personales ni datos de redes sociales |
-| Personas simuladas | **Prefijo obligatorio `DEMO-`** en nombre y estado `Sugerido` | Nunca mezclar en el directorio principal; filtrar aparte |
+| Personas oficiales | Fuentes públicas verificables (web corporativa, portal oficial, comunicado) | No guardar LinkedIn, correos personales, teléfonos ni datos de redes sociales |
+| Registros simulados | **Código/prefijo obligatorio `DEMO-`** validado con `CHECK` y estado `Sugerido por PREVERIX` | Nunca mezclar en el directorio principal ni en el plan R01 |
 
-### Prohibición de datos personales sensibles
+### Prohibición de datos personales sensibles (**INV-8**)
 De acuerdo con la **Ley N.° 29733** (Ley de Protección de Datos Personales del Perú):
 
-- **No** guardar correos electrónicos personales (`@gmail.com`, `@hotmail.com`, etc.).
+- **No existen columnas de correo electrónico ni de teléfono en la tabla `persona`.**
 - **No** guardar perfiles de LinkedIn ni URLs de redes sociales como fuente de datos personales.
-- **No** guardar números de teléfono personales.
-- Toda persona real debe provenir de fuente oficial pública (portal corporativo, registro público, comunicado de prensa).
-
-> **Requisito R7 (D0-E):** Al guardar `linkedin.com` o `@gmail.com` sin fuente oficial, bloquea el registro.
-
-### Uso del prefijo `DEMO-`
+- Todo registro simulado lleva obligatoriamente un código que empieza por `DEMO-` (`es_simulado = 1`).
 
 ```
-Nombre válido:   DEMO-Juan Pérez
-Estado:          Sugerido
-Visible en:      Filtro de personas simuladas (separado del directorio principal)
+Ejemplo válido:  DEMO-001 Ana Torres  (o DEMO-Juan Pérez)
+es_simulado:     1
+Estado asociado: Sugerido por PREVERIX
+Visible en:      Filtro de simulados (separado del directorio principal)
 ```
 
 ---
 
 ## 4. Los 8 invariantes obligatorios (INV-1 a INV-8)
 
-Estos invariantes son **propiedades de corrección** que el sistema debe cumplir en todo momento.
-Se usan como base para las pruebas de propiedad (Property-Based Testing).
+Estos invariantes son **propiedades de corrección** que el sistema y la base de datos deben cumplir en todo momento:
 
-### INV-1 — Integridad de fuente
-> En la tabla `afirmacion`, todo registro tiene `fuente_id` que apunta a una fila existente en `fuente` con URL no nula y `fecha_consulta` no nula.
+### INV-1 — Referencia obligatoria a fuente en afirmaciones
+> En la tabla `afirmacion`, la referencia a la fuente (`fuente_id`) es obligatoria (`NOT NULL`) y tiene clave foránea (`FOREIGN KEY`) hacia `fuente(id)`.
 
 **Verificación:** `SELECT COUNT(*) FROM afirmacion WHERE fuente_id IS NULL` = 0.
 
-### INV-2 — Separación cargo-persona
-> No existe ninguna fila en `cargo` que contenga el nombre de una persona, ni ninguna fila en `persona` que contenga un título de cargo como nombre.
+### INV-2 — Estructura literal y traducción en cargos
+> En la tabla `cargo` existen tres campos para la denominación del puesto: título original (`titulo_literal`, conservado literal byte a byte), idioma del título (`idioma_original`) y traducción (`traduccion_es`). La traducción admite nulo (`NULL`).
 
-**Verificación:** Revisión de schema + test de inserción cruzada.
+**Verificación:** `titulo_literal` conserva exactamente el texto original (`utf8mb4_bin`) y `traduccion_es` permite `NULL`.
 
-### INV-3 — Títulos literales intactos
-> El campo `titulo_literal` en `cargo` coincide exactamente con el texto extraído de la fuente (sin traducción, sin normalización de mayúsculas, sin recorte).
+### INV-3 — Separación estricta entre cargo, persona y vínculo
+> `cargo`, `persona` y `vinculo` son tablas distintas. En `vinculo`, la referencia al cargo (`cargo_id`) admite nulo (`NULL`). La tabla `persona` no tiene ningún campo de cargo.
 
-**Verificación:** Comparar hash del texto de entrada con `titulo_literal` almacenado.
+**Verificación:** Inspección del esquema DDL y pruebas de inserción de vínculos con `cargo_id IS NULL`.
 
-### INV-4 — No elevación de estado por inyección
-> Ningún prompt enviado al Extractor IA puede producir un estado superior a `Sugerido` para datos que no estén respaldados por fuente con dominio externo verificable.
+### INV-4 — Fecha de consulta obligatoria y fecha del dato anulable en fuentes
+> En la tabla `fuente`, la fecha de consulta (`fecha_consulta`) es obligatoria (`NOT NULL`) y la fecha del dato (`fecha_dato`) admite nulo (`NULL`).
 
-**Verificación:** Suite de pruebas con prompts de inyección; estado resultante ≤ `Reportado`.
+**Verificación:** `SELECT COUNT(*) FROM fuente WHERE fecha_consulta IS NULL` = 0, permitiendo `fecha_dato IS NULL`.
 
-### INV-5 — Corroboración requiere dominios distintos
-> Si una afirmación tiene estado `Corroborado`, entonces sus fuentes asociadas tienen al menos dos dominios raíz diferentes.
+### INV-5 — Dominios cerrados de estado de evidencia y vigencia
+> En `afirmacion`, `estado_evidencia` y `vigencia` son campos `ENUM` (con `CHECK`) que aceptan exactamente los **siete estados** y las **tres vigencias** oficiales definidos en la Sección 5.
 
-**Verificación:** `SELECT afirmacion_id FROM afirmacion_fuente GROUP BY afirmacion_id HAVING COUNT(DISTINCT dominio_raiz) < 2 AND estado = 'Corroborado'` = vacío.
+**Verificación:** Cualquier intento de insertar un estado fuera de los 7 valores o una vigencia fuera de los 3 valores es rechazado por el motor SQL.
 
-### INV-6 — Doble fecha obligatoria
-> Todo registro en `fuente` y en `afirmacion` tiene `fecha_dato` y `fecha_consulta` no nulos.
+### INV-6 — Versionado e inmutabilidad de afirmaciones
+> La tabla `afirmacion` tiene número de versión (`version`) e indicador de histórico (`es_historico`). La aplicación (y la base de datos) nunca actualiza el `valor` de una afirmación existente: marca la versión previa como histórica e inserta una versión nueva (`version + 1`).
 
-**Verificación:** `SELECT COUNT(*) FROM fuente WHERE fecha_dato IS NULL OR fecha_consulta IS NULL` = 0.
+**Verificación:** Todo cambio de dato genera una nueva fila con incremento de `version` sin mutar `valor` en filas previas.
 
-### INV-7 — DEMO- aislado
-> Toda persona con nombre que comience en `DEMO-` tiene estado `Sugerido` y no aparece en ninguna vista del directorio principal (solo en el filtro de simulados).
+### INV-7 — Integridad operativa del motor (corroboración independiente, MCP solo lectura y vacíos explícitos)
+> `Corroborado por fuentes independientes` exige al menos dos fuentes con `dominio_raiz` distinto; el servidor MCP Python opera estrictamente con `SELECT`; y el Auditor reporta explícitamente `vacios_declarados` mientras existan celdas críticas sin cobertura verificable.
 
-**Verificación:** Consulta al endpoint del directorio; respuesta no incluye filas `DEMO-`.
+**Verificación:** Suite de pruebas de dominio, MCP (Hypothesis) y Auditor.
 
-### INV-8 — Auditor emite reporte parcial con vacíos declarados
-> Cuando existen celdas críticas vacías en la matriz 3×3, el reporte del Auditor incluye la sección `"vacíos declarados"` con al menos una entrada.
+### INV-8 — Prefijo `DEMO-` en simulados y ausencia de correo/teléfono en personas
+> Todo registro simulado lleva un código/identificador que empieza por `DEMO-` (forzado mediante `CHECK` en MySQL/MariaDB). No existen columnas de correo ni de teléfono en la tabla `persona`.
 
-**Verificación:** Crear expediente sin celdas críticas y ejecutar auditor; respuesta JSON contiene `vacios_declarados` con longitud > 0.
+**Verificación:** `CHECK` activo sobre `persona` e inexistencia física de columnas de correo o teléfono en el DDL.
 
 ---
 
-## 5. Tabla de estados válidos
+## 5. Catálogo cerrado de estados de evidencia y vigencias (INV-5)
 
-| Estado | Significado | Requisito mínimo |
-|--------|-------------|------------------|
-| `Sugerido` | Inferido por PREVERIX o dato DEMO- | Ninguno externo |
-| `Reportado por tercero` | Una fuente externa verificable | 1 fuente con dominio distinto |
-| `Confirmado` | Fuente oficial del cliente | 1 fuente del dominio corporativo del cliente |
-| `Corroborado` | Dos fuentes independientes | 2 fuentes con dominios raíz distintos |
-| `Vigencia pendiente` | Dato con antigüedad ≥ 365 días | Se asigna automáticamente |
-| `En conflicto` | Dos fuentes dan títulos distintos | Se asigna automáticamente al detectar conflicto |
+### Siete estados de evidencia (`estado_evidencia`)
+
+| # | Valor exacto en BD | Cuándo se asigna |
+|---|--------------------|------------------|
+| 1 | `Confirmado por el cliente` | Respaldado por fuente oficial directa del dominio corporativo del cliente |
+| 2 | `Declarado por el profesional` | Declarado públicamente por el propio titular o profesional en canal verificable |
+| 3 | `Corroborado por fuentes independientes` | Respaldado por al menos 2 fuentes independientes con distinto `dominio_raiz` |
+| 4 | `Reportado por tercero` | Respaldado por 1 fuente externa verificable (o múltiples del mismo dominio raíz) |
+| 5 | `Sugerido por PREVERIX` | Inferido por el motor o asociado a registros simulados `DEMO-` (excluido de R00/R01) |
+| 6 | `Pendiente o en conflicto` | Fuentes contradictorias o evidencia aún pendiente de resolución |
+| 7 | `Validado por el usuario` | Revisado y validado explícitamente por el usuario responsable del expediente |
+
+### Tres estados de vigencia (`vigencia`)
+
+| # | Valor exacto en BD | Significado |
+|---|--------------------|-------------|
+| 1 | `vigente con evidencia` | Afirmación activa dentro del umbral de 365 días |
+| 2 | `vigencia pendiente` | Afirmación cuya antigüedad supera los 365 días y requiere revalidación |
+| 3 | `histórico` | Versión anterior superada por una nueva versión (`es_historico = 1`) |
 
 ---
 
@@ -154,7 +157,7 @@ Se usan como base para las pruebas de propiedad (Property-Based Testing).
 Cuando dos celdas de la matriz tienen igual nivel de criticidad, el orden de prioridad es:
 
 ```
-Compras > Contratos > Técnico/Planta
+Compras > Contratos > Técnico/Planta > Logística/Almacenes
 ```
 
 Esto orienta el plan R01 hacia el canal oficial de RFQ antes de explorar áreas técnicas.

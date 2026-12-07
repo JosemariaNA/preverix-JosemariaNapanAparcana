@@ -2,7 +2,7 @@
 
 ## Overview
 
-PREVERIX es un Motor de Inteligencia Comercial B2B implementado sobre PHP 8.x + MySQL 8.x (XAMPP), con frontend en HTML/CSS/JS vanilla, extracción asistida por la API de Gemini, servidor MCP Python de solo lectura y orquestación n8n. La arquitectura se organiza en cinco contenedores: la Aplicación Web PHP actúa como núcleo que sirve vistas HTML y expone una API REST JSON; la Base de Datos MySQL almacena las nueve entidades del modelo; el Servicio de IA externo (Gemini) procesa texto libre y devuelve JSON estructurado validado por schema; el Servidor MCP Python expone herramientas de consulta de solo lectura para el agente; y el Flujo n8n orquesta el Agente Estratega R01, genera el plan priorizado y exporta el reporte PDF. Todos los datos persistidos deben cumplir los ocho invariantes del motor (INV-1 a INV-8), y ningún componente puede saltar las seis reglas no negociables (M1–M6).
+PREVERIX es un Motor de Inteligencia Comercial B2B implementado sobre PHP 8.x + MySQL 8.x (XAMPP), con frontend en HTML/CSS/JS vanilla, extracción asistida por la API de Gemini, servidor MCP Python de solo lectura y orquestación n8n. La arquitectura se organiza en cinco contenedores: la Aplicación Web PHP actúa como núcleo que sirve vistas HTML y expone una API REST JSON; la Base de Datos MySQL almacena las nueve entidades base del modelo (más Sede); el Servicio de IA externo (Gemini) procesa texto libre y devuelve JSON estructurado validado por schema; el Servidor MCP Python expone herramientas de consulta de solo lectura para el agente; y el Flujo n8n orquesta el Agente Estratega R01, genera el plan priorizado y exporta el reporte PDF. Todos los datos persistidos deben cumplir los ocho invariantes del motor (INV-1 a INV-8), y ningún componente puede saltar las seis reglas no negociables (M1–M6).
 
 ---
 
@@ -35,7 +35,7 @@ C4Container
 
     System_Boundary(preverix, "PREVERIX") {
         Container(web, "Aplicación Web PHP", "PHP 8.x, Apache XAMPP, HTML/CSS/JS vanilla", "Sirve vistas HTML al navegador y expone endpoints JSON REST. Contiene todos los controladores, validadores de schema y lógica de negocio.")
-        ContainerDb(db, "Base de Datos MySQL", "MySQL 8.x InnoDB, XAMPP", "Almacena las 9 entidades del modelo: Organizacion, Sede, Cargo, Persona, Vinculo, Fuente, Afirmacion, Expediente, CeldaMatriz, Accion.")
+        ContainerDb(db, "Base de Datos MySQL", "MySQL 8.x InnoDB, XAMPP", "Almacena las 9 entidades base más Sede: Organizacion, Sede, Cargo, Persona, Vinculo, Fuente, Afirmacion, Expediente, CeldaMatriz, Accion.")
         Container(mcp, "Servidor MCP Python", "Python 3.x, MCP protocol", "Expone herramientas de consulta de solo lectura sobre MySQL al agente n8n. Usuario MySQL sin privilegios INSERT/UPDATE/DELETE.")
         Container(n8n, "Flujo n8n — Estratega R01", "n8n workflow", "Orquesta el Agente Estratega R01: llama al MCP para leer la BD, genera el plan priorizado y exporta el reporte PDF.")
     }
@@ -121,6 +121,7 @@ erDiagram
         TEXT valor
         INT fuente_id FK
         ENUM estado_evidencia
+        ENUM vigencia
         DATE fecha_dato
         DATE fecha_consulta
         INT version
@@ -175,19 +176,23 @@ erDiagram
 
 ### Notas de diseño del modelo
 
-**INV-1 — `afirmacion.fuente_id` nunca es nulo.** La columna se declara `NOT NULL` con FK a `fuente.id`. El controlador PHP verifica la existencia del `fuente_id` antes de hacer `INSERT`; si falla, devuelve HTTP 422 y registra en `log_rechazo`.
+**INV-1 — `afirmacion.fuente_id` obligatorio y con clave foránea.** La columna `fuente_id` se declara `INT NOT NULL` con `FOREIGN KEY` hacia `fuente(id)` (`ON DELETE RESTRICT`). El controlador PHP valida la existencia previa de la fuente y rechaza cualquier intento sin fuente con HTTP 422.
 
-**INV-2 — Separación cargo/persona.** `cargo.titulo_literal` y `persona.nombre` son columnas en tablas distintas sin FK directa entre sí. La relación se establece únicamente a través de `vinculo`.
+**INV-2 — Estructura literal y traducción en `cargo`.** La tabla `cargo` contiene tres campos para la denominación del puesto: `titulo_literal` (`VARCHAR(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL`, conservado byte a byte), `idioma_original` (`ENUM('es', 'en') NOT NULL`) y `traduccion_es` (`VARCHAR(500) NULL`, admite nulo).
 
-**INV-3 — `titulo_literal` conservado byte a byte.** La columna es `VARCHAR(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin`. El validador de schema compara SHA-256 del texto de entrada con el valor almacenado antes de confirmar la operación.
+**INV-3 — Separación entre `cargo`, `persona` y `vinculo`.** Las tres son tablas distintas sin FK directa entre `cargo` y `persona`. En `vinculo`, `cargo_id` admite nulo (`INT NULL` con FK a `cargo(id)`). La tabla `persona` no tiene ningún campo de cargo.
 
-**INV-5 — Corroborado exige dominios distintos.** La lógica de elevación de estado está encapsulada en `src/domain/EstadoEvidencia.php`. Antes de asignar `Corroborado`, consulta `COUNT(DISTINCT dominio_raiz)` sobre `afirmacion_fuente`; si el resultado es < 2, fija el estado en `Reportado_por_tercero`.
+**INV-4 — Fechas en `fuente`.** En la tabla `fuente`, `fecha_consulta` es obligatoria (`DATE NOT NULL`) y `fecha_dato` admite nulo (`DATE NULL`). En `afirmacion` se aplica la misma regla (`fecha_consulta NOT NULL`, `fecha_dato NULL`).
 
-**INV-6 — Doble fecha obligatoria.** `fuente.fecha_consulta`, `afirmacion.fecha_dato` y `afirmacion.fecha_consulta` tienen restricción `NOT NULL` en el DDL.
+**INV-5 — Dominios cerrados de `estado_evidencia` y `vigencia`.** En `afirmacion`, `estado_evidencia` es un `ENUM` reforzado con `CHECK` que acepta exactamente los siete estados oficiales: `'Confirmado por el cliente'`, `'Declarado por el profesional'`, `'Corroborado por fuentes independientes'`, `'Reportado por tercero'`, `'Sugerido por PREVERIX'`, `'Pendiente o en conflicto'` y `'Validado por el usuario'`. El campo `vigencia` es un `ENUM` reforzado con `CHECK` que acepta exactamente las tres vigencias: `'vigente con evidencia'`, `'vigencia pendiente'` e `'histórico'`.
 
-**INV-7 — DEMO- aislado.** `persona.es_simulado TINYINT(1)` permite filtrar a nivel de query. El endpoint `GET /api/directorio` incluye siempre `WHERE persona.es_simulado = 0` (o `nombre NOT LIKE 'DEMO-%'`).
+**INV-6 — Versionado e inmutabilidad en `afirmacion`.** La tabla `afirmacion` incluye `version` (`INT UNSIGNED NOT NULL DEFAULT 1`) y `es_historico` (`TINYINT(1) NOT NULL DEFAULT 0`). Nunca se actualiza el `valor` de una afirmación existente (protegido también con trigger `BEFORE UPDATE` en BD): cuando llega nueva evidencia se marca la fila previa con `es_historico = 1` y `vigencia = 'histórico'`, y se inserta una nueva versión con `version + 1`.
 
-**Vigencia automática.** Un proceso programado diario (`cron` o tarea programada en XAMPP) ejecuta `UPDATE afirmacion SET estado_evidencia = 'Vigencia_pendiente' WHERE DATEDIFF(NOW(), fecha_dato) > 365 AND estado_evidencia NOT IN ('Vigencia_pendiente','En_conflicto')`.
+**INV-7 — Reglas operativas de corroboración, MCP y Auditor.** La elevación a `'Corroborado por fuentes independientes'` exige al menos dos fuentes con `dominio_raiz` distinto; el servidor MCP opera exclusivamente con `SELECT`; y el Auditor siempre reporta `vacios_declarados` cuando existen celdas críticas sin cubrir.
+
+**INV-8 — Prefijo `DEMO-` en simulados y protección de datos personales (Ley N.° 29733).** En `persona` no existen columnas de correo electrónico ni de teléfono. Todo registro simulado (`es_simulado = 1`) exige que su identificador en `nombre` empiece exactamente por `'DEMO-'` mediante restricción `CHECK` en MySQL/MariaDB, e impide marcar como real (`es_simulado = 0`) registros con prefijo `'DEMO-'`.
+
+**Vigencia automática.** Un proceso programado diario evalúa `DATEDIFF(CURDATE(), COALESCE(fecha_dato, fecha_consulta)) > 365` sobre afirmaciones activas (`es_historico = 0`) y actualiza `vigencia = 'vigencia pendiente'`.
 
 ---
 

@@ -1,0 +1,1411 @@
+/* ==========================================================================
+   PREVERIX PMV — Hoja de estilos propia (CSS puro, sin frameworks externos)
+   Pantalla P1: Ficha de expediente y base visual común del motor B2B
+   ========================================================================== */
+
+:root {
+    --pvx-primario: #0f2942;
+    --pvx-primario-hover: #001428;
+    --pvx-acento: #00696d;
+    --pvx-acento-suave: #bdfcff;
+    --pvx-fondo: #f8f9ff;
+    --pvx-superficie: #ffffff;
+    --pvx-borde: #c3c6ce;
+    --pvx-texto: #0d1c2e;
+    --pvx-texto-secundario: #43474d;
+    --pvx-exito-fondo: #c5ffca;
+    --pvx-exito-borde: #006d30;
+    --pvx-exito-texto: #003916;
+    --pvx-alerta-fondo: #ffede5;
+    --pvx-alerta-borde: #9b4500;
+    --pvx-alerta-texto: #532200;
+    --pvx-error-fondo: #ffdad6;
+    --pvx-error-borde: #b91c1c;
+    --pvx-error-texto: #690005;
+    --pvx-demo-fondo: #f2efff;
+    --pvx-demo-texto: #1f00a4;
+    --pvx-radio: 12px;
+    --pvx-sombra: 0 1px 3px rgba(13, 28, 46, 0.06);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--pvx-fondo);
+    color: var(--pvx-texto);
+    line-height: 1.5;
+}
+
+/* Cabecera superior */
+.barra-superior {
+    background-color: var(--pvx-primario);
+    color: #ffffff;
+    border-bottom: 1px solid #001428;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+}
+
+.barra-superior-contenedor {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    row-gap: 0.75rem;
+}
+
+.marca-sistema {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.marca-icono {
+    display: block;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: 0 0 auto;
+}
+
+.marca-sigla {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    font-family: "Alata", sans-serif;
+}
+
+.marca-subtitulo {
+    font-size: 0.85rem;
+    color: #d1e4ff;
+}
+
+.navegacion-principal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.enlace-nav {
+    color: #d1e4ff;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.5rem 0.78rem;
+    border-radius: 8px;
+    transition: background-color 0.15s ease;
+}
+
+.enlace-nav:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.enlace-nav.activo {
+    background-color: #ffffff;
+    color: var(--pvx-primario);
+    box-shadow: var(--pvx-sombra);
+}
+
+.enlace-nav.deshabilitado {
+    opacity: 0.55;
+    cursor: default;
+}
+
+/* Contenedor principal */
+.contenedor-pagina {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+.encabezado-pantalla {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.titulo-pantalla {
+    margin: 0;
+    font-family: "Alata", sans-serif;
+    font-size: 2.125rem;
+    font-weight: 400;
+    line-height: 1.24;
+    letter-spacing: -0.03em;
+    color: var(--pvx-texto);
+}
+
+.descripcion-pantalla {
+    margin: 0.25rem 0 0;
+    color: var(--pvx-texto-secundario);
+    font-size: 0.94rem;
+}
+
+.controles-encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.selector-expediente {
+    padding: 0.48rem 0.75rem;
+    border: 1px solid var(--pvx-borde);
+    border-radius: 6px;
+    background-color: var(--pvx-superficie);
+    font-size: 0.9rem;
+    color: var(--pvx-texto);
+}
+
+/* Botones */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.05rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.boton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.boton-primario {
+    background-color: var(--pvx-acento);
+    color: #ffffff;
+}
+
+.boton-primario:hover:not(:disabled) {
+    background-color: var(--pvx-primario-hover);
+}
+
+.boton-secundario {
+    background-color: var(--pvx-superficie);
+    color: var(--pvx-primario);
+    border-color: var(--pvx-borde);
+}
+
+.boton-secundario:hover:not(:disabled) {
+    background-color: var(--pvx-acento-suave);
+    border-color: var(--pvx-acento);
+}
+
+/* Alertas de estado */
+.alerta {
+    padding: 0.85rem 1.1rem;
+    border-radius: var(--pvx-radio);
+    border-left: 4px solid transparent;
+    margin-bottom: 1.2rem;
+    font-size: 0.92rem;
+}
+
+.alerta.oculta {
+    display: none;
+}
+
+.alerta-exito {
+    background-color: var(--pvx-exito-fondo);
+    border-left-color: var(--pvx-exito-borde);
+    color: var(--pvx-exito-texto);
+}
+
+.alerta-error {
+    background-color: var(--pvx-error-fondo);
+    border-left-color: var(--pvx-error-borde);
+    color: var(--pvx-error-texto);
+}
+
+.alerta-aviso {
+    background-color: var(--pvx-alerta-fondo);
+    border-left-color: var(--pvx-alerta-borde);
+    color: var(--pvx-alerta-texto);
+}
+
+/* Layout de dos columnas en P1 */
+.rejilla-expediente {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(300px, 5fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 940px) {
+    .rejilla-expediente {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tarjeta {
+    background-color: var(--pvx-superficie);
+    border: 1px solid var(--pvx-borde);
+    border-radius: var(--pvx-radio);
+    box-shadow: var(--pvx-sombra);
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.encabezado-tarjeta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--pvx-borde);
+}
+
+.titulo-tarjeta {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--pvx-primario);
+    font-family: "Alata", sans-serif;
+}
+
+.insignia-modo {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background-color: var(--pvx-acento-suave);
+    color: var(--pvx-primario);
+}
+
+.insignia-modo.modo-creacion {
+    background-color: var(--pvx-alerta-fondo);
+    color: var(--pvx-alerta-texto);
+}
+
+/* Formulario */
+.seccion-formulario {
+    margin-bottom: 1.35rem;
+}
+
+.subtitulo-seccion {
+    margin: 0 0 0.8rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--pvx-texto-secundario);
+}
+
+.fila-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 0.95rem;
+}
+
+.fila-campos-tres {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 0.95rem;
+}
+
+@media (max-width: 680px) {
+    .fila-campos,
+    .fila-campos-tres {
+        grid-template-columns: 1fr;
+    }
+}
+
+.grupo-campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.95rem;
+}
+
+.fila-campos .grupo-campo,
+.fila-campos-tres .grupo-campo {
+    margin-bottom: 0;
+}
+
+.etiqueta-campo {
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 0.32rem;
+    color: var(--pvx-texto);
+}
+
+.marca-obligatorio {
+    color: var(--pvx-error-borde);
+    margin-left: 0.18rem;
+}
+
+.control-formulario {
+    width: 100%;
+    padding: 0.56rem 0.72rem;
+    font-family: inherit;
+    font-size: 0.93rem;
+    color: var(--pvx-texto);
+    background-color: #ffffff;
+    border: 1px solid var(--pvx-borde);
+    border-radius: 6px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.control-formulario:focus {
+    outline: none;
+    border-color: var(--pvx-acento);
+    box-shadow: 0 0 0 3px rgba(31, 111, 80, 0.15);
+}
+
+textarea.control-formulario {
+    min-height: 92px;
+    resize: vertical;
+}
+
+.control-formulario.campo-invalido {
+    border-color: var(--pvx-error-borde);
+    background-color: #fffafa;
+}
+
+.ayuda-campo {
+    margin-top: 0.28rem;
+    font-size: 0.8rem;
+    color: var(--pvx-texto-secundario);
+}
+
+.mensaje-error-campo {
+    min-height: 1.1rem;
+    margin-top: 0.25rem;
+    font-size: 0.81rem;
+    font-weight: 600;
+    color: var(--pvx-error-borde);
+}
+
+.casilla-linea {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.87rem;
+    color: var(--pvx-texto-secundario);
+    margin-top: 0.35rem;
+}
+
+.acciones-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--pvx-borde);
+}
+
+/* Panel lateral de hitos y métricas */
+.bloque-hitos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.item-hito {
+    padding: 0.8rem 0.95rem;
+    border: 1px solid var(--pvx-borde);
+    border-radius: 6px;
+    background-color: #fafbfc;
+}
+
+.cabecera-hito {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.codigo-hito {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--pvx-primario);
+}
+
+.pastilla-estado {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+}
+
+.pastilla-pendiente {
+    background-color: var(--pvx-alerta-fondo);
+    color: var(--pvx-alerta-texto);
+    border: 1px solid #f0d080;
+}
+
+.pastilla-cumplido {
+    background-color: var(--pvx-exito-fondo);
+    color: var(--pvx-exito-texto);
+    border: 1px solid #9ad3ab;
+}
+
+.pastilla-demo {
+    background-color: var(--pvx-demo-fondo);
+    color: var(--pvx-demo-texto);
+}
+
+.detalle-hito {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--pvx-texto-secundario);
+}
+
+.rejilla-metricas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.caja-metrica {
+    padding: 0.75rem;
+    border: 1px solid var(--pvx-borde);
+    border-radius: 6px;
+    background-color: #f9fbfc;
+}
+
+.valor-metrica {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--pvx-primario);
+    line-height: 1.2;
+}
+
+.etiqueta-metrica {
+    font-size: 0.79rem;
+    color: var(--pvx-texto-secundario);
+    margin-top: 0.2rem;
+}
+
+.lista-sedes {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.lista-sedes li {
+    font-size: 0.85rem;
+    padding: 0.55rem 0.7rem;
+    background-color: #f8fafb;
+    border: 1px solid var(--pvx-borde);
+    border-radius: 6px;
+}
+
+.nota-reglas {
+    font-size: 0.81rem;
+    color: var(--pvx-texto-secundario);
+    margin: 0.85rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--pvx-borde);
+}
+
+/* ==========================================================================
+   Pantalla P2: Directorio de cargos, personas y evidencias
+   ========================================================================== */
+
+.barra-filtros {
+    background-color: var(--pvx-superficie);
+    border: 1px solid var(--pvx-borde);
+    border-radius: var(--pvx-radio);
+    box-shadow: var(--pvx-sombra);
+    padding: 1.15rem 1.35rem;
+    margin-bottom: 1.2rem;
+}
+
+.rejilla-filtros {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+    align-items: end;
+}
+
+@media (max-width: 960px) {
+    .rejilla-filtros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .rejilla-filtros {
+        grid-template-columns: 1fr;
+    }
+}
+
+.acciones-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    margin-top: 0.95rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--pvx-borde);
+}
+
+/* Leyenda visual obligatoria: Hecho vs Sugerido por PREVERIX vs Simulado */
+.leyenda-visual {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.2rem;
+    background-color: var(--pvx-superficie);
+    border: 1px solid var(--pvx-borde);
+    border-radius: var(--pvx-radio);
+    font-size: 0.83rem;
+}
+
+.item-leyenda {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.muestra-hecho {
+    width: 18px;
+    height: 14px;
+    background-color: #ecfdf3;
+    border-left: 4px solid #15803d;
+    border-top: 1px solid #86efac;
+    border-right: 1px solid #86efac;
+    border-bottom: 1px solid #86efac;
+    border-radius: 3px;
+}
+
+.muestra-sugerido {
+    width: 18px;
+    height: 14px;
+    border: 2px dashed #7c3aed;
+    background: repeating-linear-gradient(135deg, #faf5ff, #faf5ff 4px, #ede9fe 4px, #ede9fe 8px);
+    border-radius: 3px;
+}
+
+/* Cinta de resumen del directorio */
+.cinta-resumen-directorio {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.35rem;
+}
+
+@media (max-width: 1020px) {
+    .cinta-resumen-directorio {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .cinta-resumen-directorio {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Etiqueta obligatoria «Simulado» en todo registro DEMO- */
+.etiqueta-simulado {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.14rem 0.52rem;
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background-color: #3538cd;
+    color: #ffffff;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+
+.etiqueta-idioma {
+    display: inline-block;
+    padding: 0.12rem 0.44rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background-color: #e2e8f0;
+    color: #1e293b;
+    border-radius: 4px;
+}
+
+.etiqueta-familia {
+    display: inline-block;
+    padding: 0.16rem 0.55rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    background-color: var(--pvx-acento-suave);
+    color: var(--pvx-primario);
+    border-radius: 999px;
+}
+
+.etiqueta-nivel {
+    display: inline-block;
+    padding: 0.16rem 0.55rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+}
+
+.insignia-vacante,
+.insignia-sin-cargo {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background-color: #f8fafc;
+    color: #475569;
+    border: 1px dashed #94a3b8;
+    border-radius: 6px;
+}
+
+/* Pastillas de estado de evidencia y vigencia */
+.pastilla-evidencia {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.18rem 0.58rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 999px;
+}
+
+.evidencia-hecho-fuerte {
+    background-color: #dcfce7;
+    color: #14532d;
+    border: 1px solid #86efac;
+}
+
+.evidencia-hecho-externo {
+    background-color: #e0f2fe;
+    color: #0c4a6e;
+    border: 1px solid #7dd3fc;
+}
+
+.evidencia-sugerido-preverix {
+    background-color: #f3e8ff;
+    color: #5b21b6;
+    border: 1.5px dashed #7c3aed;
+}
+
+.evidencia-conflicto {
+    background-color: #ffedd5;
+    color: #9a3412;
+    border: 1px solid #fdba74;
+}
+
+.evidencia-sin-datos {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px dashed #cbd5e1;
+}
+
+.pastilla-vigencia {
+    display: inline-block;
+    padding: 0.16rem 0.54rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    border-radius: 999px;
+}
+
+.vigencia-activa {
+    background-color: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+.vigencia-pendiente {
+    background-color: #fff3cd;
+    color: #7a4f01;
+    border: 1px solid #f5c242;
+}
+
+.vigencia-historica {
+    background-color: #e5e7eb;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+/* Agrupación de cargos y tarjetas de directorio */
+.bloque-sede-directorio {
+    margin-bottom: 1.35rem;
+}
+
+.titulo-sede-directorio {
+    margin: 0 0 0.75rem;
+    padding: 0.55rem 0.85rem;
+    background-color: #e7efe9;
+    border-left: 4px solid var(--pvx-primario);
+    border-radius: 4px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--pvx-primario);
+}
+
+.rejilla-tarjetas-directorio {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+@media (max-width: 880px) {
+    .rejilla-tarjetas-directorio {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ficha-directorio {
+    border: 1px solid var(--pvx-borde);
+    border-radius: var(--pvx-radio);
+    padding: 1rem 1.1rem;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.ficha-directorio.fila-vigencia-pendiente {
+    background-color: #fffdf5;
+    border-color: #e8b949;
+}
+
+.cabecera-ficha-directorio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.titulo-literal-cargo {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--pvx-texto);
+}
+
+.traduccion-cargo {
+    margin: 0.18rem 0 0;
+    font-size: 0.84rem;
+    color: var(--pvx-texto-secundario);
+}
+
+.metadatos-ficha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.bloque-titular {
+    font-size: 0.87rem;
+    padding: 0.5rem 0.68rem;
+    border-radius: 6px;
+    background-color: #f8fafb;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+/* Lista de afirmaciones: contraste visual estricto Hecho vs Sugerido por PREVERIX */
+.lista-afirmaciones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.2rem;
+}
+
+.afirmacion-item {
+    padding: 0.65rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.84rem;
+}
+
+/* Estilo de HECHO VERIFICADO (sólido, sobrio, institucional) */
+.afirmacion-hecho {
+    background-color: #f6fbf8;
+    border: 1px solid #b7e1c7;
+    border-left: 4px solid #15803d;
+}
+
+/* Estilo de SUGERIDO POR PREVERIX (claramente distinto: borde discontinuo, trama suave e itálica) */
+.afirmacion-sugerido {
+    background: repeating-linear-gradient(
+        135deg,
+        #faf5ff,
+        #faf5ff 12px,
+        #f3e8ff 12px,
+        #f3e8ff 24px
+    );
+    border: 2px dashed #7c3aed;
+}
+
+.afirmacion-sugerido .afirmacion-valor {
+    font-style: italic;
+    color: #3b0764;
+}
+
+/* Estilo de PENDIENTE O EN CONFLICTO */
+.afirmacion-conflicto {
+    background-color: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 4px solid #d97706;
+}
+
+.afirmacion-historica {
+    opacity: 0.78;
+}
+
+.afirmacion-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+}
+
+.afirmacion-atributo {
+    font-weight: 700;
+    color: var(--pvx-primario);
+    font-size: 0.8rem;
+}
+
+.afirmacion-valor {
+    margin: 0 0 0.38rem;
+    color: var(--pvx-texto);
+}
+
+.afirmacion-pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.76rem;
+    color: var(--pvx-texto-secundario);
+}
+
+.enlace-fuente {
+    color: var(--pvx-acento);
+    text-decoration: underline;
+    word-break: break-all;
+}
+
+.mensaje-vacio-seccion {
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--pvx-texto-secundario);
+    background-color: #f8fafc;
+    border: 1px dashed var(--pvx-borde);
+    border-radius: 6px;
+}
+
+/* ==========================================================================
+   Pantalla P3: Detalle con evidencia atributo por atributo (INV-2, INV-6)
+   ========================================================================== */
+
+.acciones-pie-ficha {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 0.55rem;
+    margin-top: auto;
+    border-top: 1px solid #eef2f6;
+}
+
+.enlace-detalle-p3 {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--pvx-acento);
+    text-decoration: none;
+    padding: 0.32rem 0.68rem;
+    border: 1px solid #b7decb;
+    background-color: var(--pvx-acento-suave);
+    border-radius: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.enlace-detalle-p3:hover {
+    background-color: var(--pvx-acento);
+    color: #ffffff;
+}
+
+/* Tres campos obligatorios claramente separados en cargos (INV-2) */
+.rejilla-inv2-cargo {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr 1.5fr;
+    gap: 0.95rem;
+    margin-bottom: 1.25rem;
+}
+
+@media (max-width: 820px) {
+    .rejilla-inv2-cargo {
+        grid-template-columns: 1fr;
+    }
+}
+
+.campo-separado-inv2 {
+    padding: 0.9rem 1rem;
+    border: 1.5px solid #b7decb;
+    background-color: #f6fbf8;
+    border-radius: var(--pvx-radio);
+}
+
+.etiqueta-inv2 {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--pvx-acento);
+    margin-bottom: 0.35rem;
+}
+
+.valor-inv2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--pvx-texto);
+    word-break: break-word;
+}
+
+.valor-inv2-nulo {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--pvx-texto-secundario);
+}
+
+/* Tabla atributo por atributo de la entidad */
+.tabla-atributos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.tabla-atributos th,
+.tabla-atributos td {
+    padding: 0.62rem 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid var(--pvx-borde);
+    vertical-align: top;
+}
+
+.tabla-atributos th {
+    width: 260px;
+    font-weight: 700;
+    color: var(--pvx-primario);
+    background-color: #f8fafb;
+}
+
+@media (max-width: 640px) {
+    .tabla-atributos th,
+    .tabla-atributos td {
+        display: block;
+        width: 100%;
+    }
+}
+
+/* Bloques de atributos de evidencia e historial de versiones (INV-6) */
+.bloque-atributo-evidencia {
+    border: 1px solid var(--pvx-borde);
+    border-radius: var(--pvx-radio);
+    padding: 1.1rem 1.2rem;
+    margin-bottom: 1.15rem;
+    background-color: #ffffff;
+}
+
+.cabecera-atributo-evidencia {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--pvx-borde);
+}
+
+.nombre-atributo-evidencia {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--pvx-primario);
+}
+
+.zona-version-vigente {
+    margin-bottom: 0.85rem;
+}
+
+.zona-versiones-historicas {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 2px dashed #cbd5e1;
+}
+
+.titulo-subzona-versiones {
+    margin: 0 0 0.55rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--pvx-texto-secundario);
+}
+
+.insignia-version-vigente {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.58rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+    background-color: #166534;
+    color: #ffffff;
+    border-radius: 4px;
+}
+
+.insignia-version-historica {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.58rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+    background-color: #475569;
+    color: #ffffff;
+    border-radius: 4px;
+}
+
+.tarjeta-version-historica {
+    background-color: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-left: 4px solid #64748b !important;
+    opacity: 0.88;
+}
+
+/* Ficha estructurada de fuente asociada en cada versión (INV-1, INV-4, INV-8) */
+.ficha-fuente-detalle {
+    margin-top: 0.6rem;
+    padding: 0.65rem 0.8rem;
+    background-color: rgba(255, 255, 255, 0.86);
+    border: 1px solid #dbe3ea;
+    border-radius: 6px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 0.65rem;
+    font-size: 0.81rem;
+}
+
+@media (max-width: 780px) {
+    .ficha-fuente-detalle {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dato-fuente-etiqueta {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--pvx-texto-secundario);
+    margin-bottom: 0.15rem;
+}
+
+/* ==========================================================================
+   Pantalla P4: Registrar o corregir afirmación (INV-1, INV-5, INV-6)
+   ========================================================================== */
+
+.selector-pestanas-p4 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+@media (max-width: 640px) {
+    .selector-pestanas-p4 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pestana-p4 {
+    padding: 0.8rem 1rem;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-align: left;
+    background-color: #f8fafb;
+    color: var(--pvx-texto-secundario);
+    border: 1.5px solid var(--pvx-borde);
+    border-radius: var(--pvx-radio);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.pestana-p4:hover {
+    border-color: var(--pvx-acento);
+    color: var(--pvx-primario);
+}
+
+.pestana-p4.activa {
+    background-color: var(--pvx-acento-suave);
+    border-color: var(--pvx-acento);
+    color: var(--pvx-primario);
+    box-shadow: 0 1px 4px rgba(22, 58, 44, 0.08);
+}
+
+.pestana-subtexto {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    margin-top: 0.18rem;
+    color: var(--pvx-texto-secundario);
+}
+
+.resumen-version-previa {
+    padding: 0.85rem 1rem;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #475569;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 0.86rem;
+}
+
+.conmutador-fuente {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+    padding: 0.6rem 0.8rem;
+    background-color: #f8fafb;
+    border: 1px solid var(--pvx-borde);
+    border-radius: 6px;
+}
+
+.bloque-nueva-fuente {
+    padding: 0.95rem 1rem;
+    background-color: #f6fbf8;
+    border: 1px dashed #8bc4a9;
+    border-radius: 6px;
+    margin-bottom: 0.95rem;
+}
+
+/* Ajustes de composición y estados semánticos del sistema de diseño PREVERIX */
+.encabezado-pantalla {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--pvx-borde);
+}
+
+.descripcion-pantalla {
+    max-width: 64rem;
+    line-height: 1.55;
+}
+
+.rejilla-detalle {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(300px, 5fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.rejilla-detalle .tarjeta {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.rejilla-detalle + .tarjeta {
+    margin-top: 1.5rem;
+}
+
+.rejilla-detalle .encabezado-tarjeta {
+    align-items: flex-start;
+}
+
+.insignia-modo {
+    background-color: #bdfcff;
+    color: #003739;
+}
+
+.insignia-modo.modo-creacion {
+    background-color: var(--pvx-alerta-fondo);
+    color: var(--pvx-alerta-texto);
+}
+
+.control-formulario,
+.selector-expediente {
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.control-formulario:focus,
+.selector-expediente:focus {
+    border-color: var(--pvx-acento);
+    box-shadow: 0 0 0 3px rgba(0, 105, 109, 0.14);
+}
+
+.campo-separado-inv2 {
+    border-color: #80c9cb;
+    background-color: #effbff;
+}
+
+.etiqueta-inv2,
+.enlace-fuente,
+.enlace-detalle-p3 {
+    color: var(--pvx-acento);
+}
+
+.enlace-detalle-p3 {
+    border-color: #80c9cb;
+    background-color: #effbff;
+}
+
+.enlace-detalle-p3:hover {
+    background-color: var(--pvx-acento);
+    color: #ffffff;
+}
+
+.muestra-hecho {
+    background-color: #c5ffca;
+    border-color: #006d30;
+}
+
+.muestra-sugerido {
+    border-color: #5b00c5;
+    background: repeating-linear-gradient(135deg, #f7edff, #f7edff 4px, #ead7ff 4px, #ead7ff 8px);
+}
+
+.etiqueta-simulado,
+.pastilla-demo {
+    background-color: #5148d7;
+    color: #ffffff;
+}
+
+.evidencia-hecho-fuerte,
+.vigencia-activa {
+    background-color: #c5ffca;
+    color: #003916;
+    border-color: #70bd7a;
+}
+
+.evidencia-hecho-externo {
+    background-color: #bdfcff;
+    color: #003739;
+    border-color: #80c9cb;
+}
+
+.evidencia-sugerido-preverix {
+    background-color: #f7edff;
+    color: #250059;
+    border: 1.5px dashed #5b00c5;
+}
+
+.evidencia-conflicto,
+.vigencia-pendiente,
+.pastilla-pendiente {
+    background-color: #ffede5;
+    color: #532200;
+    border-color: #e5a078;
+}
+
+.afirmacion-hecho {
+    background-color: #f2fbf3;
+    border-color: #a4d8ac;
+    border-left-color: #006d30;
+}
+
+.afirmacion-sugerido {
+    background: repeating-linear-gradient(135deg, #f7edff, #f7edff 12px, #f0e2ff 12px, #f0e2ff 24px);
+    border-color: #5b00c5;
+}
+
+.afirmacion-sugerido .afirmacion-valor {
+    color: #250059;
+}
+
+.afirmacion-conflicto {
+    background-color: #ffede5;
+    border-color: #e5a078;
+    border-left-color: #9b4500;
+}
+
+.pestana-p4 {
+    border-radius: 12px;
+    background-color: #eff4ff;
+}
+
+.pestana-p4.activa {
+    background-color: #bdfcff;
+    border-color: var(--pvx-acento);
+    color: #003739;
+    box-shadow: 0 1px 3px rgba(13, 28, 46, 0.08);
+}
+
+.tabla-atributos th {
+    color: var(--pvx-texto-secundario);
+    background-color: #eff4ff;
+}
+
+.titulo-sede-directorio {
+    background-color: #eff4ff;
+}
+
+@media (max-width: 940px) {
+    .rejilla-detalle {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .rejilla-detalle .tarjeta {
+        margin-bottom: 1.2rem;
+    }
+}
+
+@media (max-width: 680px) {
+    .contenedor-pagina {
+        padding: 1.25rem 1rem 2rem;
+    }
+
+    .barra-superior-contenedor {
+        padding: 0.75rem 1rem;
+    }
+
+    .titulo-pantalla {
+        font-size: 1.625rem;
+    }
+
+    .marca-sistema {
+        flex-wrap: wrap;
+        gap: 0.25rem 0.65rem;
+    }
+}

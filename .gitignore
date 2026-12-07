@@ -5,6 +5,7 @@
 *.pem
 *.key
 config/secrets.php
+app/config.php
 credentials.json
 
 # --- Dependencias (PHP / Node) ---
@@ -29,6 +30,7 @@ php_error.log
 error_log
 access_log
 *.sql
+!database/*.sql
 *.sqlite
 *.db
 

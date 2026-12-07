@@ -1,0 +1,9 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^expediente/?$ expediente.php [L,QSA]
+    RewriteRule ^directorio/?$ directorio.php [L,QSA]
+    RewriteRule ^detalle/?$ detalle.php [L,QSA]
+    RewriteRule ^afirmaciones/?$ afirmaciones.php [L,QSA]
+</IfModule>

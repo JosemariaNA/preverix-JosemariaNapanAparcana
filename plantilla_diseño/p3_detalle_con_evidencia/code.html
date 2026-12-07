@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P3 · Detalle con evidencia — PREVERIX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#001428',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F2942',
+        'on-primary-container': '#D1E4FF',
+        'secondary': '#00696D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#BDFCFF',
+        'on-secondary-container': '#003739',
+        'tertiary': '#5B00C5',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#F7EDFF',
+        'on-tertiary-container': '#250059',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#003916',
+        'simulado': '#5148D7',
+        'on-simulado': '#FFFFFF',
+        'simulado-container': '#F2EFFF',
+        'on-simulado-container': '#1F00A4',
+        'background': '#F8F9FF',
+        'on-background': '#0D1C2E',
+        'surface': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E6EEFF',
+        'surface-container-high': '#DCE9FF',
+        'on-surface': '#0D1C2E',
+        'surface-variant': '#E0E2EA',
+        'on-surface-variant': '#43474D',
+        'outline': '#74777E',
+        'outline-variant': '#C3C6CE',
+        'inverse-surface': '#233144',
+        'inverse-on-surface': '#EAF1FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Shell Header -->
+  <header class="bg-primary-container text-on-primary border-b border-primary sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-secondary flex items-center justify-center text-on-secondary shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="flex flex-wrap items-baseline gap-2.5">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary tracking-tight">PREVERIX</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">Motor de Inteligencia Comercial B2B</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary text-on-primary-container font-mono text-mono-xs">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="mono-xs">INV-1..8 ACTIVO</span>
+          </span>
+        </div>
+      </div>
+
+      <nav aria-label="Navegación principal" class="flex flex-wrap items-center gap-1.5">
+        <a href="../p1-ficha-expediente/P1FichaDeExpediente.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" x2="8" y1="13" y2="13"></line>
+            <line x1="16" x2="8" y1="17" y2="17"></line>
+          </svg>
+          <span data-design-text-token="label-lg">P1 · Ficha de expediente</span>
+        </a>
+        <a href="../p2-directorio/P2Directorio.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span data-design-text-token="label-lg">P2 · Directorio</span>
+        </a>
+        <a href="../p3-detalle-evidencia/P3DetalleConEvidencia.html" aria-current="page" class="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-surface-container-lowest text-on-surface font-label text-label-lg shadow-sm">
+          <svg class="w-4 h-4 text-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span data-design-text-token="label-lg">P3 · Detalle con evidencia</span>
+        </a>
+        <a href="../p4-registrar-corregir/P4RegistrarCorregir.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">P4 · Registrar / corregir</span>
+        </a>
+        <span class="h-5 w-px bg-on-primary-container/20 mx-1 hidden lg:inline-block" aria-hidden="true"></span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded text-on-primary-container/60 font-label text-label-lg cursor-default">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Extractor IA</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded text-on-primary-container/60 font-label text-label-lg cursor-default">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+            <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+            <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+            <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+          </svg>
+          <span data-design-text-token="label-lg">Auditor 3×3</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded text-on-primary-container/60 font-label text-label-lg cursor-default">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="12" r="6"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+          </svg>
+          <span data-design-text-token="label-lg">Estrategia R01</span>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-6">
+
+    <!-- Entity Header -->
+    <section class="flex flex-col gap-4 pb-6 border-b border-outline-variant">
+      <div class="flex flex-col gap-2">
+        <span class="inline-flex self-start px-2.5 py-1 rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-xs">ENTIDAD: CARGO #2</span>
+        <h1 data-design-text-token="display-md" class="font-headline text-display-md text-on-surface text-balance">Superintendente de Compras de Bienes e Insumos</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Inspección atributo por atributo con fuente documental, fechas de dato/consulta e historial inmutable de versiones.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <!-- COMPONENT: button-secondary -->
+        <a href="../p2-directorio/P2Directorio.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 19-7-7 7-7"></path>
+            <path d="M19 12H5"></path>
+          </svg>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Volver a P2 · Directorio</span>
+        </a>
+
+        <select aria-label="Seleccionar entidad" class="flex-1 min-w-[280px] max-w-lg rounded bg-surface-container-lowest border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary">
+          <option selected>Cargo #2 · Superintendente de Compras de Bienes e Insumos [ES]</option>
+          <option>Cargo #1 · Supply Chain &amp; Procurement Manager [EN]</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 3 Summary Strip Cards (INV-2) -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-1.5">
+        <span class="font-mono text-mono-xs text-secondary uppercase">1. Título original literal (INV-2)</span>
+        <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Superintendente de Compras de Bienes e Insumos</p>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-1.5">
+        <span class="font-mono text-mono-xs text-secondary uppercase">2. Idioma del título (INV-2)</span>
+        <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">es — Español (idioma original de la fuente)</p>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-1.5">
+        <span class="font-mono text-mono-xs text-secondary uppercase">3. Traducción al español (INV-2 · admite NULL)</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant italic text-balance">NULL — Sin traducción (el título original ya está en español · INV-2)</p>
+      </div>
+    </section>
+
+    <!-- 1. Atributos estructurales & 2. Relación en tabla Vínculo -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
+        <header class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/60">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+              <path d="M3 9h18"></path>
+              <path d="M9 21V9"></path>
+            </svg>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">1. Atributos estructurales de la entidad</h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-sm bg-surface-container text-on-surface font-mono text-mono-xs">SEPARACIÓN CARGO / PERSONA / VÍNCULO · INV-3</span>
+        </header>
+
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto border border-outline-variant/60 rounded">
+          <table class="w-full text-left border-collapse">
+            <tbody class="divide-y divide-outline-variant/60">
+              <tr>
+                <td class="px-4 py-2.5 font-label text-label-lg text-on-surface-variant w-2/5 bg-surface-container-low/40">ID del cargo</td>
+                <td class="px-4 py-2.5 font-mono text-mono-sm text-on-surface tabular-nums">2</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-label text-label-lg text-on-surface-variant bg-surface-container-low/40">Organización cliente</td>
+                <td class="px-4 py-2.5 font-body text-body-md"><a href="../p2-directorio/P2Directorio.html#hechos" class="text-secondary hover:underline">Minera Las Bambas S.A. (ver afirmaciones de la organización)</a></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-label text-label-lg text-on-surface-variant bg-surface-container-low/40">Sede asignada</td>
+                <td class="px-4 py-2.5 font-body text-body-md text-on-surface">Sede Corporativa Lima — Lima, Perú (corporativo)</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-label text-label-lg text-on-surface-variant bg-surface-container-low/40">Familia funcional</td>
+                <td class="px-4 py-2.5 font-body text-body-md text-on-surface">Compras</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-label text-label-lg text-on-surface-variant bg-surface-container-low/40">Nivel jerárquico</td>
+                <td class="px-4 py-2.5 font-body text-body-md text-on-surface">Jefatura</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
+        <header class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant/60">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">2. Relación en tabla Vínculo</h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-sm bg-surface-container text-on-surface font-mono text-mono-xs">CARGO ADMITE NULL · INV-3</span>
+        </header>
+
+        <div class="p-4 rounded bg-surface-container-low border border-outline-variant/80 flex flex-col gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-label text-label-sm text-on-surface-variant">Persona vinculada:</span>
+            <a href="../p2-directorio/P2Directorio.html#personas" class="font-title text-title-md text-secondary hover:underline">DEMO-PER-02 Camila Simulada Ejemplo</a>
+            <span class="px-1.5 py-0.5 rounded-sm bg-simulado text-on-simulado font-mono text-mono-xs">SIMULADO</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-body-sm text-on-surface-variant font-mono text-mono-xs tabular-nums">
+            <span>Inicio: 2025-04-15</span>
+            <span class="inline-flex items-center gap-1 text-on-success-container bg-success-container px-2 py-0.5 rounded-full font-label text-label-sm">Estado vínculo: Vigente</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. Afirmaciones respaldadas -->
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-6">
+      <header class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-outline-variant/60">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 8v4l3 3"></path>
+            <circle cx="12" cy="12" r="10"></circle>
+          </svg>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">3. Afirmaciones respaldadas por atributo e historial de versiones</h2>
+        </div>
+        <span class="px-2.5 py-1 rounded-sm bg-surface-container text-on-surface font-mono text-mono-xs">VERSIÓN VIGENTE VS. HISTÓRICAS · INV-1 / INV-4 / INV-6</span>
+      </header>
+
+      <!-- Atributo 1: criticidad_matriz_d0 -->
+      <article class="border border-outline-variant rounded-md p-5 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-mono text-title-md text-on-surface font-semibold">Atributo: criticidad_matriz_d0</h3>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-mono text-mono-xs">1 VERSIÓN REGISTRADA</span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase">Versión vigente actual</span>
+          <div class="p-4 rounded bg-success-container/30 border border-success/40 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-sm bg-success text-on-success font-mono text-mono-xs">Versión vigente · v1 (es_historico = 0)</span>
+                <span class="px-2 py-0.5 rounded-sm bg-simulado text-on-simulado font-mono text-mono-xs">SIMULADO</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Hecho · Validado por el usuario</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">vigente con evidencia</span>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-on-surface">DEMO: Celda Crítica 1 (Compras · Jefatura) con prioridad Alta para habilitar compras de bienes PRFV.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 rounded bg-surface-container-lowest border border-outline-variant/60 text-body-sm">
+              <div class="md:col-span-1">
+                <span class="font-mono text-mono-xs text-on-surface-variant block">FUENTE ASOCIADA (ID #4 · INV-1)</span>
+                <span class="font-mono text-mono-xs text-secondary break-all">DEMO-FNT-01://simulado.preverix.local/estructura-compras-contratos</span>
+              </div>
+              <div>
+                <span class="font-mono text-mono-xs text-on-surface-variant block">FECHA DEL DATO (INV-4)</span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">2026-10-01</span>
+              </div>
+              <div>
+                <span class="font-mono text-mono-xs text-on-surface-variant block">FECHA DE CONSULTA (INV-4)</span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">2026-12-06</span>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <a href="../p4-registrar-corregir/P4RegistrarCorregir.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-lowest border border-secondary/40 text-secondary hover:bg-secondary-container/40 font-label text-label-sm transition-colors">
+                <span>Corregir creando nueva versión (P4 · INV-6)</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Atributo 2: titular_simulado -->
+      <article class="border border-outline-variant rounded-md p-5 flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-mono text-title-md text-on-surface font-semibold">Atributo: titular_simulado</h3>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-mono text-mono-xs">2 VERSIONES EN HISTORIAL (INV-6)</span>
+        </div>
+
+        <!-- Vigente v2 -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase">Versión vigente actual</span>
+          <div class="p-4 rounded bg-tertiary-container/60 border border-dashed border-tertiary/50 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-sm bg-primary-container text-on-primary font-mono text-mono-xs">Versión vigente · v2 (es_historico = 0)</span>
+                <span class="px-2 py-0.5 rounded-sm bg-simulado text-on-simulado font-mono text-mono-xs">SIMULADO</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm border border-tertiary/20">Inferencia · Sugerido por PREVERIX</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">vigente con evidencia</span>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-on-surface italic">DEMO-PER-02 Camila Simulada Ejemplo</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 rounded bg-surface-container-lowest border border-outline-variant/60 text-body-sm">
+              <div>
+                <span class="font-mono text-mono-xs text-on-surface-variant block">FUENTE ASOCIADA (ID #4 · INV-1)</span>
+                <span class="font-mono text-mono-xs text-secondary break-all">DEMO-FNT-01://simulado.preverix.local/estructura-compras-contratos</span>
+              </div>
+              <div>
+                <span class="font-mono text-mono-xs text-on-surface-variant block">FECHA DEL DATO (INV-4)</span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">2026-10-01</span>
+              </div>
+              <div>
+                <span class="font-mono text-mono-xs text-on-surface-variant block">FECHA DE CONSULTA (INV-4)</span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">2026-12-06</span>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <a href="../p4-registrar-corregir/P4RegistrarCorregir.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-lowest border border-secondary/40 text-secondary hover:bg-secondary-container/40 font-label text-label-sm transition-colors">
+                <span>Corregir creando nueva versión (P4 · INV-6)</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Historica v1 -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase">Historial de versiones anteriores superadas (no sobrescritas · INV-6)</span>
+          <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-sm bg-surface-variant text-on-surface font-mono text-mono-xs">Versión histórica · v1 (es_historico = 1)</span>
+                <span class="px-2 py-0.5 rounded-sm bg-simulado text-on-simulado font-mono text-mono-xs">SIMULADO</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Inferencia · Sugerido por PREVERIX</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-sm">histórico</span>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant italic">DEMO-PER-00 Antiguo Titular Ficticio (reemplazado en escenario de prueba)</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 rounded bg-surface-container-lowest border border-outline-variant/60 text-body-sm">
+              <div>
+                <span class="font-mono text-mono-xs text-on-surface-variant block">FUENTE ASOCIADA (ID #6 · INV-1)</span>
+                <span class="font-mono text-mono-xs text-on-surface-variant break-all">DEMO-FNT-03://simulado.preverix.local/archivo-historico-2025</span>
+              </div>
+              <div>
+                <span class="font-mono text-mono-xs text-on-surface-variant block">FECHA DEL DATO (INV-4)</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2025-03-15</span>
+              </div>
+              <div>
+                <span class="font-mono text-mono-xs text-on-surface-variant block">FECHA DE CONSULTA (INV-4)</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-05-10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+
+</body></html>
