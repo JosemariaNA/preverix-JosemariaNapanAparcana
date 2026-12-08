@@ -34,6 +34,7 @@ declare(strict_types=1);
                 <a href="directorio.php" class="enlace-nav">P2 · Directorio</a>
                 <a href="detalle.php" class="enlace-nav">P3 · Detalle con evidencia</a>
                 <a href="afirmaciones.php" class="enlace-nav activo" aria-current="page">P4 · Registrar / corregir</a>
+                <a href="app/extraer.php" class="enlace-nav">P5 · Extraer afirmaciones</a>
             </nav>
         </div>
     </header>

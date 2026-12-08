@@ -35,7 +35,7 @@ C4Container
 
     System_Boundary(preverix, "PREVERIX") {
         Container(web, "Aplicación Web PHP", "PHP 8.x, Apache XAMPP, HTML/CSS/JS vanilla", "Sirve vistas HTML al navegador y expone endpoints JSON REST. Contiene todos los controladores, validadores de schema y lógica de negocio.")
-        ContainerDb(db, "Base de Datos MySQL", "MySQL 8.x InnoDB, XAMPP", "Almacena las 9 entidades base más Sede: Organizacion, Sede, Cargo, Persona, Vinculo, Fuente, Afirmacion, Expediente, CeldaMatriz, Accion.")
+        ContainerDb(db, "Base de Datos MySQL", "MySQL 8.x InnoDB, XAMPP", "Almacena las entidades del modelo: Organizacion, Sede, Cargo, Persona, Vinculo, Fuente, Afirmacion, Expediente, CeldaMatriz, Accion y Descartes.")
         Container(mcp, "Servidor MCP Python", "Python 3.x, MCP protocol", "Expone herramientas de consulta de solo lectura sobre MySQL al agente n8n. Usuario MySQL sin privilegios INSERT/UPDATE/DELETE.")
         Container(n8n, "Flujo n8n — Estratega R01", "n8n workflow", "Orquesta el Agente Estratega R01: llama al MCP para leer la BD, genera el plan priorizado y exporta el reporte PDF.")
     }
@@ -106,6 +106,7 @@ erDiagram
         INT id PK
         VARCHAR url
         VARCHAR dominio_raiz
+        ENUM tipo_fuente
         VARCHAR autor
         VARCHAR seccion
         DATE fecha_consulta
@@ -161,6 +162,17 @@ erDiagram
         ENUM estado
     }
 
+    Descartes {
+        INT id PK
+        INT fuente_id FK
+        VARCHAR sujeto
+        VARCHAR atributo
+        TEXT valor
+        VARCHAR regla_vr
+        TEXT motivo
+        TIMESTAMP fecha_registro
+    }
+
     Organizacion ||--o{ Sede : "tiene"
     Organizacion ||--o{ Expediente : "es cliente de"
     Sede ||--o{ Cargo : "tiene"
@@ -172,6 +184,7 @@ erDiagram
     Expediente ||--o{ CeldaMatriz : "contiene"
     Expediente ||--o{ Accion : "genera"
     CeldaMatriz |o--o{ Accion : "origina"
+    Fuente |o--o{ Descartes : "origina rechazo en"
 ```
 
 ### Notas de diseño del modelo
@@ -193,6 +206,11 @@ erDiagram
 **INV-8 — Prefijo `DEMO-` en simulados y protección de datos personales (Ley N.° 29733).** En `persona` no existen columnas de correo electrónico ni de teléfono. Todo registro simulado (`es_simulado = 1`) exige que su identificador en `nombre` empiece exactamente por `'DEMO-'` mediante restricción `CHECK` en MySQL/MariaDB, e impide marcar como real (`es_simulado = 0`) registros con prefijo `'DEMO-'`.
 
 **Vigencia automática.** Un proceso programado diario evalúa `DATEDIFF(CURDATE(), COALESCE(fecha_dato, fecha_consulta)) > 365` sobre afirmaciones activas (`es_historico = 0`) y actualiza `vigencia = 'vigencia pendiente'`.
+
+### Enmienda de diseño — Día 4 (`fuente.tipo_fuente` y tabla `descartes`)
+
+- **`fuente.tipo_fuente`:** Se incorpora la columna `tipo_fuente` (`ENUM('oficial_cliente', 'declaracion_profesional', 'tercero', 'simulada') NOT NULL`, reforzada con `CHECK`) en la tabla `fuente` para clasificar explícitamente la procedencia de cada fuente desde su registro.
+- **Tabla `descartes`:** Se incorpora la tabla `descartes` (`id`, `fuente_id` nullable con FK a `fuente(id)` `ON DELETE SET NULL`, `sujeto`, `atributo`, `valor`, `regla_vr`, `motivo`, `fecha_registro`) para persistir toda afirmación rechazada por reglas de validación. Esta tabla materializa en base de datos el registro de rechazos referenciado en este documento como `log_rechazo`.
 
 ---
 

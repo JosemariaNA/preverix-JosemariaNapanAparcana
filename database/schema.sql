@@ -13,6 +13,7 @@
 --   8. afirmacion
 --   9. celda_matriz
 --  10. accion
+--  11. descartes
 --
 -- Invariantes cumplidos mediante restricciones en base de datos:
 --   - INV-1: afirmacion.fuente_id es NOT NULL + FOREIGN KEY a fuente(id).
@@ -40,6 +41,7 @@ USE preverix;
 
 -- Limpieza idempotente en orden inverso de dependencias
 DROP TRIGGER IF EXISTS trg_afirmacion_inmutable;
+DROP TABLE IF EXISTS descartes;
 DROP TABLE IF EXISTS accion;
 DROP TABLE IF EXISTS celda_matriz;
 DROP TABLE IF EXISTS afirmacion;
@@ -157,12 +159,14 @@ CREATE TABLE fuente (
     id INT AUTO_INCREMENT PRIMARY KEY,
     url VARCHAR(2048) NOT NULL,
     dominio_raiz VARCHAR(255) NOT NULL,
+    tipo_fuente ENUM('oficial_cliente', 'declaracion_profesional', 'tercero', 'simulada') NOT NULL,
     autor VARCHAR(255) NULL DEFAULT NULL,
     seccion VARCHAR(255) NULL DEFAULT NULL,
     fecha_consulta DATE NOT NULL,
     fecha_dato DATE NULL DEFAULT NULL,
     CONSTRAINT chk_fuente_url_no_vacia CHECK (CHAR_LENGTH(TRIM(url)) > 0),
-    CONSTRAINT chk_fuente_dominio_no_vacio CHECK (CHAR_LENGTH(TRIM(dominio_raiz)) > 0)
+    CONSTRAINT chk_fuente_dominio_no_vacio CHECK (CHAR_LENGTH(TRIM(dominio_raiz)) > 0),
+    CONSTRAINT chk_fuente_tipo_fuente CHECK (tipo_fuente IN ('oficial_cliente', 'declaracion_profesional', 'tercero', 'simulada'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------------------------
@@ -312,4 +316,27 @@ CREATE TABLE accion (
         ON DELETE SET NULL ON UPDATE CASCADE,
     CONSTRAINT chk_accion_descripcion CHECK (CHAR_LENGTH(TRIM(descripcion)) > 0),
     CONSTRAINT chk_accion_estado CHECK (estado IN ('Pendiente', 'En_progreso', 'Completada', 'Bloqueada', 'Cancelada'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
+-- 11. DESCARTES
+--   - Registra afirmaciones rechazadas por reglas de validación (regla_vr).
+--   - fuente_id admite NULL para poder registrar rechazos por ausencia de fuente.
+-- ----------------------------------------------------------------------------
+CREATE TABLE descartes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    fuente_id INT NULL DEFAULT NULL,
+    sujeto VARCHAR(255) NOT NULL,
+    atributo VARCHAR(150) NOT NULL,
+    valor TEXT NULL,
+    regla_vr VARCHAR(50) NOT NULL,
+    motivo TEXT NOT NULL,
+    fecha_registro TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_descartes_fuente
+        FOREIGN KEY (fuente_id) REFERENCES fuente(id)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    CONSTRAINT chk_descartes_sujeto CHECK (CHAR_LENGTH(TRIM(sujeto)) > 0),
+    CONSTRAINT chk_descartes_atributo CHECK (CHAR_LENGTH(TRIM(atributo)) > 0),
+    CONSTRAINT chk_descartes_regla_vr CHECK (CHAR_LENGTH(TRIM(regla_vr)) > 0),
+    CONSTRAINT chk_descartes_motivo CHECK (CHAR_LENGTH(TRIM(motivo)) > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
