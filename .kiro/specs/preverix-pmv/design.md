@@ -173,6 +173,13 @@ erDiagram
         TIMESTAMP fecha_registro
     }
 
+    Informes {
+        INT id PK
+        TEXT resumen
+        INT total_vacios
+        DATETIME fecha_generacion
+    }
+
     Organizacion ||--o{ Sede : "tiene"
     Organizacion ||--o{ Expediente : "es cliente de"
     Sede ||--o{ Cargo : "tiene"
@@ -211,6 +218,10 @@ erDiagram
 
 - **`fuente.tipo_fuente`:** Se incorpora la columna `tipo_fuente` (`ENUM('oficial_cliente', 'declaracion_profesional', 'tercero', 'simulada') NOT NULL`, reforzada con `CHECK`) en la tabla `fuente` para clasificar explícitamente la procedencia de cada fuente desde su registro.
 - **Tabla `descartes`:** Se incorpora la tabla `descartes` (`id`, `fuente_id` nullable con FK a `fuente(id)` `ON DELETE SET NULL`, `sujeto`, `atributo`, `valor`, `regla_vr`, `motivo`, `fecha_registro`) para persistir toda afirmación rechazada por reglas de validación. Esta tabla materializa en base de datos el registro de rechazos referenciado en este documento como `log_rechazo`.
+
+### Enmienda de diseño — Tabla `informes` (resúmenes n8n)
+
+- **Tabla `informes`:** Se incorpora la tabla `informes` (`id` `INT AUTO_INCREMENT PRIMARY KEY`, `resumen` `TEXT NOT NULL`, `total_vacios` `INT NOT NULL DEFAULT 0`, `fecha_generacion` `DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP`, reforzada con `CHECK` para `resumen` no vacío y `total_vacios >= 0`) para almacenar los resúmenes ejecutivos generados por el flujo n8n del Agente Estratega R01.
 
 ---
 

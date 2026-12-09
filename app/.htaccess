@@ -2,3 +2,12 @@ Require all denied
 <Files "extraer.php">
     Require all granted
 </Files>
+<Files "mapa.php">
+    Require all granted
+</Files>
+<Files "agente.php">
+    Require all granted
+</Files>
+<Files "reporte_r01.php">
+    Require all granted
+</Files>

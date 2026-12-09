@@ -1,0 +1,3 @@
+<FilesMatch "^(auditoria|informe)\.php$">
+    Require all granted
+</FilesMatch>

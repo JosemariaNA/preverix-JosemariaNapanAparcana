@@ -14,6 +14,7 @@
 --   9. celda_matriz
 --  10. accion
 --  11. descartes
+--  12. informes
 --
 -- Invariantes cumplidos mediante restricciones en base de datos:
 --   - INV-1: afirmacion.fuente_id es NOT NULL + FOREIGN KEY a fuente(id).
@@ -41,6 +42,7 @@ USE preverix;
 
 -- Limpieza idempotente en orden inverso de dependencias
 DROP TRIGGER IF EXISTS trg_afirmacion_inmutable;
+DROP TABLE IF EXISTS informes;
 DROP TABLE IF EXISTS descartes;
 DROP TABLE IF EXISTS accion;
 DROP TABLE IF EXISTS celda_matriz;
@@ -339,4 +341,17 @@ CREATE TABLE descartes (
     CONSTRAINT chk_descartes_atributo CHECK (CHAR_LENGTH(TRIM(atributo)) > 0),
     CONSTRAINT chk_descartes_regla_vr CHECK (CHAR_LENGTH(TRIM(regla_vr)) > 0),
     CONSTRAINT chk_descartes_motivo CHECK (CHAR_LENGTH(TRIM(motivo)) > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
+-- 12. INFORMES
+--   - Almacena los resúmenes ejecutivos generados por el flujo n8n.
+-- ----------------------------------------------------------------------------
+CREATE TABLE informes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    resumen TEXT NOT NULL,
+    total_vacios INT NOT NULL DEFAULT 0,
+    fecha_generacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT chk_informes_resumen CHECK (CHAR_LENGTH(TRIM(resumen)) > 0),
+    CONSTRAINT chk_informes_total_vacios CHECK (total_vacios >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

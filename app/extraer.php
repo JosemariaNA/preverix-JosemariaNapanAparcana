@@ -340,6 +340,9 @@ function h(string $valor): string
                 <a href="../detalle.php" class="enlace-nav">P3 · Detalle con evidencia</a>
                 <a href="../afirmaciones.php" class="enlace-nav">P4 · Registrar / corregir</a>
                 <a href="extraer.php" class="enlace-nav activo" aria-current="page">P5 · Extraer afirmaciones</a>
+                <a href="mapa.php" class="enlace-nav">P6 · Auditor y Mapa</a>
+                <a href="agente.php" class="enlace-nav">P7 · Estratega R01</a>
+                <a href="reporte_r01.php" class="enlace-nav">P8 · Reporte R01</a>
             </nav>
         </div>
     </header>

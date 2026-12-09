@@ -35,6 +35,9 @@ declare(strict_types=1);
                 <a href="detalle.php" class="enlace-nav">P3 · Detalle con evidencia</a>
                 <a href="afirmaciones.php" class="enlace-nav activo" aria-current="page">P4 · Registrar / corregir</a>
                 <a href="app/extraer.php" class="enlace-nav">P5 · Extraer afirmaciones</a>
+                <a href="app/mapa.php" class="enlace-nav">P6 · Auditor y Mapa</a>
+                <a href="app/agente.php" class="enlace-nav">P7 · Estratega R01</a>
+                <a href="app/reporte_r01.php" class="enlace-nav">P8 · Reporte R01</a>
             </nav>
         </div>
     </header>
