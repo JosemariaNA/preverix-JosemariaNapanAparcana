@@ -184,17 +184,6 @@ function auditar_matriz(PDO $pdo): array
          WHERE v.es_vigente = 1 AND v.cargo_id IS NOT NULL
          ORDER BY p.id ASC'
     );
-    $personasPorCargo = [];
-    foreach ($stmtPersonas->fetchAll() as $rowP) {
-        $cid = (int)$rowP['cargo_id'];
-        $nombre = (string)$rowP['nombre'];
-        $esSim = ((int)$rowP['es_simulado'] === 1) || str_starts_with($nombre, 'DEMO-');
-        $personasPorCargo[$cid][] = [
-            'id'          => (int)$rowP['persona_id'],
-            'nombre'      => $nombre,
-            'es_simulado' => $esSim,
-        ];
-    }
 
     $stmtAfirmaciones = $pdo->query(
         "SELECT id, sujeto_id, atributo, valor, estado_evidencia, vigencia
@@ -204,8 +193,50 @@ function auditar_matriz(PDO $pdo): array
            AND vigencia = 'vigente con evidencia'
          ORDER BY id ASC"
     );
+
+    return auditar_matriz_desde_datos(
+        $filasCeldas,
+        $filasCargos,
+        $stmtPersonas->fetchAll(),
+        $stmtAfirmaciones->fetchAll()
+    );
+}
+
+/**
+ * Lógica pura de auditoría de las celdas de `celda_matriz` sin dependencia de PDO.
+ *
+ * @param array<int, array<string, mixed>> $filasCeldas
+ * @param array<int, array<string, mixed>> $filasCargos
+ * @param array<int, array<string, mixed>> $filasPersonas
+ * @param array<int, array<string, mixed>> $filasAfirmaciones
+ * @return array{
+ *     celdas: array<int, array<string, mixed>>,
+ *     vacios: array<int, array<string, mixed>>,
+ *     total_vacios: int,
+ *     mensaje_cierre: string,
+ *     resumen_estados: array<string, int>
+ * }
+ */
+function auditar_matriz_desde_datos(
+    array $filasCeldas,
+    array $filasCargos,
+    array $filasPersonas,
+    array $filasAfirmaciones
+): array {
+    $personasPorCargo = [];
+    foreach ($filasPersonas as $rowP) {
+        $cid = (int)$rowP['cargo_id'];
+        $nombre = (string)$rowP['nombre'];
+        $esSim = ((int)($rowP['es_simulado'] ?? 0) === 1) || str_starts_with($nombre, 'DEMO-');
+        $personasPorCargo[$cid][] = [
+            'id'          => (int)$rowP['persona_id'],
+            'nombre'      => $nombre,
+            'es_simulado' => $esSim,
+        ];
+    }
+
     $afirmacionesPorCargo = [];
-    foreach ($stmtAfirmaciones->fetchAll() as $rowA) {
+    foreach ($filasAfirmaciones as $rowA) {
         $cid = (int)$rowA['sujeto_id'];
         $afirmacionesPorCargo[$cid][] = $rowA;
     }

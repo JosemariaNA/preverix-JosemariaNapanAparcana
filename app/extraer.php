@@ -203,7 +203,8 @@ try {
                         try {
                             $guardadoBd = vr8_registrar_descarte($pdo, $fuenteId, $af, (string)$resVr2['regla'], (string)$resVr2['motivo']);
                         } catch (Throwable $e) {
-                            $avisoDescartes = 'Algunas afirmaciones descartadas no pudieron guardarse en BD: ' . $e->getMessage();
+                            error_log('[PREVERIX Descarte] ' . $e->getMessage());
+                            $avisoDescartes = 'Algunas afirmaciones descartadas no pudieron guardarse en la base de datos.';
                         }
                         $descartadas[] = [
                             'sujeto_tipo' => (string)$af['sujeto_tipo'],
@@ -224,7 +225,8 @@ try {
                         try {
                             $guardadoBd = vr8_registrar_descarte($pdo, $fuenteId, $af, (string)$resVr6['regla'], (string)$resVr6['motivo']);
                         } catch (Throwable $e) {
-                            $avisoDescartes = 'Algunas afirmaciones descartadas no pudieron guardarse en BD: ' . $e->getMessage();
+                            error_log('[PREVERIX Descarte] ' . $e->getMessage());
+                            $avisoDescartes = 'Algunas afirmaciones descartadas no pudieron guardarse en la base de datos.';
                         }
                         $descartadas[] = [
                             'sujeto_tipo' => (string)$af['sujeto_tipo'],
@@ -249,7 +251,8 @@ try {
                         try {
                             $guardadoBd = vr8_registrar_descarte($pdo, $fuenteId, $af, (string)$resVr5['regla'], (string)$resVr5['motivo']);
                         } catch (Throwable $e) {
-                            $avisoDescartes = 'Algunas afirmaciones descartadas no pudieron guardarse en BD: ' . $e->getMessage();
+                            error_log('[PREVERIX Descarte] ' . $e->getMessage());
+                            $avisoDescartes = 'Algunas afirmaciones descartadas no pudieron guardarse en la base de datos.';
                         }
                         $descartadas[] = [
                             'sujeto_tipo' => (string)$af['sujeto_tipo'],
@@ -270,7 +273,8 @@ try {
                         try {
                             $guardadoBd = vr8_registrar_descarte($pdo, $fuenteId, $af, (string)$resVr7['regla'], (string)$resVr7['motivo']);
                         } catch (Throwable $e) {
-                            $avisoDescartes = 'Algunas afirmaciones descartadas no pudieron guardarse en BD: ' . $e->getMessage();
+                            error_log('[PREVERIX Descarte] ' . $e->getMessage());
+                            $avisoDescartes = 'Algunas afirmaciones descartadas no pudieron guardarse en la base de datos.';
                         }
                         $descartadas[] = [
                             'sujeto_tipo' => (string)$af['sujeto_tipo'],
@@ -303,7 +307,7 @@ try {
         }
     }
 } catch (Throwable $e) {
-    $errorSistema = 'Error de conexión o consulta en base de datos: ' . $e->getMessage();
+    $errorSistema = mensajeErrorBdAmigable($e, 'la consulta o registro en base de datos');
 }
 
 function h(string $valor): string

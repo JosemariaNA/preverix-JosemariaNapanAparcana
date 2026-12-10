@@ -37,7 +37,7 @@ try {
     $expediente = $datosExp['expediente'];
     $acciones = $datosExp['acciones_r01'];
 } catch (Throwable $e) {
-    $errorSistema = 'No fue posible generar el reporte R01: ' . $e->getMessage();
+    $errorSistema = mensajeErrorBdAmigable($e, 'la generación del reporte R01');
 }
 
 $familiasOrden = ['Compras', 'Contratos', 'Tecnico'];

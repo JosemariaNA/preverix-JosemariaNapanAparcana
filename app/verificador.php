@@ -383,6 +383,58 @@ function vr6_filtrar_instruccion_incrustada(array $afirmacion, array $instruccio
 }
 
 /**
+ * VR-7 (lógica pura): Verifica idempotencia contra una lista en memoria de afirmaciones activas
+ * (`es_historico = 0`) con el mismo sujeto, atributo, valor y `fuente_id`.
+ *
+ * @param array<string, mixed> $afirmacion
+ * @param array<int, array<string, mixed>> $afirmaciones_activas
+ * @return array{ok: bool, regla: ?string, motivo: ?string}
+ */
+function vr7_evaluar_idempotencia_en_lista(array $afirmacion, int $fuente_id, array $afirmaciones_activas): array
+{
+    $sujetoTipo = (string)($afirmacion['sujeto_tipo'] ?? '');
+    $sujetoId = isset($afirmacion['sujeto_id']) ? (int)$afirmacion['sujeto_id'] : 0;
+    $atributo = (string)($afirmacion['atributo'] ?? '');
+    $valor = (string)($afirmacion['valor'] ?? '');
+
+    foreach ($afirmaciones_activas as $existente) {
+        if (isset($existente['es_historico']) && (int)$existente['es_historico'] !== 0) {
+            continue;
+        }
+        if ((int)($existente['fuente_id'] ?? 0) !== $fuente_id) {
+            continue;
+        }
+        if ((string)($existente['sujeto_tipo'] ?? '') !== $sujetoTipo) {
+            continue;
+        }
+        if ((string)($existente['atributo'] ?? '') !== $atributo) {
+            continue;
+        }
+        if ((string)($existente['valor'] ?? '') !== $valor) {
+            continue;
+        }
+
+        if ($sujetoId > 0) {
+            if ((int)($existente['sujeto_id'] ?? 0) === $sujetoId) {
+                return [
+                    'ok'     => false,
+                    'regla'  => 'VR-7',
+                    'motivo' => 'Afirmación duplicada: ya existe una afirmación activa idéntica para esta fuente (cero altas).',
+                ];
+            }
+        } else {
+            return [
+                'ok'     => false,
+                'regla'  => 'VR-7',
+                'motivo' => 'Afirmación duplicada: ya existe una afirmación activa con el mismo atributo, valor y fuente (cero altas).',
+            ];
+        }
+    }
+
+    return ['ok' => true, 'regla' => null, 'motivo' => null];
+}
+
+/**
  * VR-7: Verifica idempotencia en BD; que no exista ya una afirmación activa
  * (`es_historico = 0`) con el mismo sujeto, atributo, valor y `fuente_id`.
  *
@@ -455,11 +507,12 @@ function vr7_verificar_idempotencia(PDO $pdo, array $afirmacion, int $fuente_id)
 }
 
 /**
- * VR-8: Guarda toda afirmación rechazada en la tabla `descartes` indicando la regla y el motivo.
+ * VR-8 (lógica pura): Construye el registro normalizado de descarte con su regla y motivo.
  *
  * @param array<string, mixed> $afirmacion
+ * @return array{fuente_id: ?int, sujeto: string, atributo: string, valor: string, regla_vr: string, motivo: string}
  */
-function vr8_registrar_descarte(PDO $pdo, ?int $fuente_id, array $afirmacion, string $regla, string $motivo): bool
+function vr8_preparar_registro_descarte(?int $fuente_id, array $afirmacion, string $regla, string $motivo): array
 {
     $sujeto = trim((string)($afirmacion['sujeto'] ?? ''));
     if ($sujeto === '') {
@@ -471,17 +524,36 @@ function vr8_registrar_descarte(PDO $pdo, ?int $fuente_id, array $afirmacion, st
     }
     $valor = (string)($afirmacion['valor'] ?? '');
 
+    return [
+        'fuente_id' => $fuente_id,
+        'sujeto'    => mb_substr($sujeto, 0, 255),
+        'atributo'  => mb_substr($atributo, 0, 150),
+        'valor'     => $valor,
+        'regla_vr'  => mb_substr($regla, 0, 50),
+        'motivo'    => $motivo,
+    ];
+}
+
+/**
+ * VR-8: Guarda toda afirmación rechazada en la tabla `descartes` indicando la regla y el motivo.
+ *
+ * @param array<string, mixed> $afirmacion
+ */
+function vr8_registrar_descarte(PDO $pdo, ?int $fuente_id, array $afirmacion, string $regla, string $motivo): bool
+{
+    $registro = vr8_preparar_registro_descarte($fuente_id, $afirmacion, $regla, $motivo);
+
     $stmt = $pdo->prepare(
         'INSERT INTO descartes (fuente_id, sujeto, atributo, valor, regla_vr, motivo)
          VALUES (:fuente_id, :sujeto, :atributo, :valor, :regla_vr, :motivo)'
     );
 
     return $stmt->execute([
-        ':fuente_id' => $fuente_id,
-        ':sujeto'    => mb_substr($sujeto, 0, 255),
-        ':atributo'  => mb_substr($atributo, 0, 150),
-        ':valor'     => $valor,
-        ':regla_vr'  => mb_substr($regla, 0, 50),
-        ':motivo'    => $motivo,
+        ':fuente_id' => $registro['fuente_id'],
+        ':sujeto'    => $registro['sujeto'],
+        ':atributo'  => $registro['atributo'],
+        ':valor'     => $registro['valor'],
+        ':regla_vr'  => $registro['regla_vr'],
+        ':motivo'    => $registro['motivo'],
     ]);
 }

@@ -58,7 +58,7 @@ try {
     );
     $ultimosInformes = $stmtInf->fetchAll();
 } catch (Throwable $e) {
-    $errorSistema = 'No fue posible ejecutar la auditoría de la matriz: ' . $e->getMessage();
+    $errorSistema = mensajeErrorBdAmigable($e, 'la auditoría de la matriz');
 }
 
 $familiasOrden = ['Compras', 'Contratos', 'Tecnico'];

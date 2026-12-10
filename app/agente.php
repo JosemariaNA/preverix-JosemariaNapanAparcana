@@ -141,7 +141,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if (isset($pdo) && $pdo instanceof PDO && $pdo->inTransaction()) {
                         $pdo->rollBack();
                     }
-                    $mensajeError = 'Error al guardar el plan aceptado en MySQL: ' . $e->getMessage();
+                    $mensajeError = mensajeErrorBdAmigable($e, 'el guardado del plan aceptado');
                 }
             }
         }
