@@ -68,13 +68,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     } elseif ($accionForm === 'generar_plan') {
-        $promptPlan = 'Genera la propuesta de Plan R01 en formato JSON estricto cumpliendo las 7 reglas obligatorias y citando únicamente afirmaciones/cargos reales consultados con tus herramientas.';
+        $promptPlan = 'Genera la propuesta de Plan R01 en formato JSON estricto cumpliendo las 7 reglas obligatorias y citando únicamente afirmaciones/cargos reales consultados con tus herramientas. Cada paso sin excepción debe tener al menos un código en afirmaciones_citadas.';
         $res = ejecutarTurnoAgenteEstratega([], $promptPlan, true);
 
         if (!$res['ok']) {
             $mensajeError = $res['error'] ?? 'No se pudo generar la propuesta de Plan R01.';
         } else {
             $validacion = validar_plan_r01($res['respuesta']);
+            if (!$validacion['valido']) {
+                // 1 reintento automático si el modelo omitió citas o formato requerido por validar_plan_r01()
+                $promptReintento = $promptPlan . "\n\nTu JSON anterior fue rechazado por: " . $validacion['motivo'] . ' Corrige únicamente ese problema usando códigos reales de tus herramientas y devuelve el JSON completo.';
+                $resReintento = ejecutarTurnoAgenteEstratega([], $promptReintento, true);
+                if ($resReintento['ok']) {
+                    $validacionReintento = validar_plan_r01($resReintento['respuesta']);
+                    if ($validacionReintento['valido']) {
+                        $res = $resReintento;
+                        $validacion = $validacionReintento;
+                    } else {
+                        $res = $resReintento;
+                        $validacion = $validacionReintento;
+                    }
+                }
+            }
+
             if (!$validacion['valido']) {
                 $_SESSION['agente_r01_plan'] = null;
                 $motivoRechazoPlan = $validacion['motivo'];
@@ -297,6 +313,16 @@ $planActual = $_SESSION['agente_r01_plan'] ?? null;
                 <div class="alerta alerta-advertencia" style="margin-top: 0.75rem; margin-bottom: 0;">
                     <strong>Advertencia obligatoria:</strong> <?= h_agente($datosPlan['advertencia']) ?>
                 </div>
+
+                <details style="margin-top: 1rem;">
+                    <summary style="cursor: pointer; font-weight: 600;">
+                        Ver JSON de Plan R01 (para <code>docs/examen-final/plan_r01.json</code>)
+                    </summary>
+                    <?php
+                    $jsonPlanR01 = json_encode($datosPlan, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                    ?>
+                    <pre style="margin-top: 0.75rem; padding: 1rem; overflow-x: auto; background: #0f172a; color: #e2e8f0; border-radius: 8px; font-size: 0.82rem;"><?= h_agente($jsonPlanR01 !== false ? $jsonPlanR01 : '{}') ?></pre>
+                </details>
             </section>
         <?php endif; ?>
 

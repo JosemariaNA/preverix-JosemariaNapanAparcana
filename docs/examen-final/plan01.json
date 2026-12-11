@@ -1,0 +1,84 @@
+{
+    "plan_r01": [
+        {
+            "paso": 1,
+            "accion": "Completar el registro documental e inscripción del proveedor de PRFV (rejillas, plataformas y tuberías) en el portal oficial de Registro de Proveedores de Minera Las Bambas.",
+            "cargo_o_canal": "https://www.lasbambas.com/proveedores-registro-de-proveedores",
+            "pertinencia": "alta",
+            "confianza": "Reportado por tercero",
+            "afirmaciones_citadas": [
+                "30"
+            ],
+            "es_verificacion": false,
+            "simulado": false
+        },
+        {
+            "paso": 2,
+            "accion": "Solicitar la habilitación y homologación en la categoría de materiales compuestos PRFV y tuberías anticorrosivas ante el área de contratos.",
+            "cargo_o_canal": "C-5",
+            "pertinencia": "alta",
+            "confianza": "Confirmado por el cliente",
+            "afirmaciones_citadas": [
+                "48"
+            ],
+            "es_verificacion": false,
+            "simulado": false
+        },
+        {
+            "paso": 3,
+            "accion": "Verificar la existencia de datos corroborados y canales oficiales para contactar al comprador senior de materiales industriales o la Jefatura de Compras de Bienes e Insumos.",
+            "cargo_o_canal": "C-2",
+            "pertinencia": "alta",
+            "confianza": "Reportado por tercero",
+            "afirmaciones_citadas": [
+                "32",
+                "40"
+            ],
+            "es_verificacion": true,
+            "simulado": true
+        },
+        {
+            "paso": 4,
+            "accion": "Remitir el dossier técnico de rejillas y plataformas estructurales PRFV a través del canal oficial corporativo de atención y contacto.",
+            "cargo_o_canal": "https://www.lasbambas.com/contactenos",
+            "pertinencia": "media",
+            "confianza": "Reportado por tercero",
+            "afirmaciones_citadas": [
+                "42"
+            ],
+            "es_verificacion": false,
+            "simulado": false
+        },
+        {
+            "paso": 5,
+            "accion": "Acompañar la evaluación técnica de normativas de resistencia química y mecánica de los productos PRFV solicitada por operaciones.",
+            "cargo_o_canal": "C-7",
+            "pertinencia": "baja",
+            "confianza": "Sugerido por PREVERIX",
+            "afirmaciones_citadas": [
+                "17"
+            ],
+            "es_verificacion": true,
+            "simulado": true
+        },
+        {
+            "paso": 6,
+            "accion": "Seguimiento formal mediante el portal de proveedores para lograr la invitación e ingreso de la primera solicitud de cotización (RFQ) de suministros PRFV.",
+            "cargo_o_canal": "https://www.lasbambas.com/proveedores-registro-de-proveedores",
+            "pertinencia": "alta",
+            "confianza": "Reportado por tercero",
+            "afirmaciones_citadas": [
+                "30"
+            ],
+            "es_verificacion": false,
+            "simulado": false
+        }
+    ],
+    "vacios_que_limitan_el_plan": [
+        "Compras · Jefatura: Evidencia parcial (requiere fuentes confirmadas por el cliente o independientes vigentes).",
+        "Compras · Operativo: Evidencia parcial (requiere fuentes confirmadas por el cliente o independientes vigentes).",
+        "Tecnico · Gerencia: Solo sugerida por PREVERIX sin respaldo verificado.",
+        "Tecnico · Jefatura: Sin evidencia registrada en afirmaciones vigentes."
+    ],
+    "advertencia": "El plan no garantiza una solicitud de cotización."
+}

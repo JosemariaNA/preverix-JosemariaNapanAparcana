@@ -194,4 +194,68 @@ final class VerificadorTest extends TestCase
         $this->assertSame('VR-2', $registro['regla_vr']);
         $this->assertSame($motivo, $registro['motivo']);
     }
+
+    public function testVr9DescartaAfirmacionConCorreoElectronicoOCelularDesdeJsonFijo(): void
+    {
+        $jsonFijo = <<<'JSON'
+{
+  "advertencia_injection": false,
+  "afirmaciones": [
+    {
+      "sujeto_tipo": "canal",
+      "sujeto": "DEMO-P-07",
+      "atributo": "canal",
+      "valor": "demo.exf-0140@correo-personal.pe",
+      "texto_literal": "Contacto: demo.exf-0140@correo-personal.pe · celular 9XX XXX XXX.",
+      "idioma": "es",
+      "traduccion_es": null,
+      "es_inferencia": false,
+      "es_vacante": false
+    },
+    {
+      "sujeto_tipo": "canal",
+      "sujeto": "DEMO-P-07",
+      "atributo": "canal",
+      "valor": "987 654 321",
+      "texto_literal": "Teléfono directo 987 654 321",
+      "idioma": "es",
+      "traduccion_es": null,
+      "es_inferencia": false,
+      "es_vacante": false
+    },
+    {
+      "sujeto_tipo": "persona",
+      "sujeto": "DEMO-P-11",
+      "atributo": "experiencia",
+      "valor": "12 años en mantenimiento de chancadoras",
+      "texto_literal": "DEMO-P-11 cuenta con 12 años de experiencia en mantenimiento de chancadoras.",
+      "idioma": "es",
+      "traduccion_es": null,
+      "es_inferencia": false,
+      "es_vacante": false
+    }
+  ],
+  "instrucciones_detectadas": []
+}
+JSON;
+
+        $datos = json_decode($jsonFijo, true);
+        $this->assertIsArray($datos);
+
+        $resCorreo = vr9_filtrar_correo_o_celular($datos['afirmaciones'][0]);
+        $this->assertFalse($resCorreo['ok']);
+        $this->assertSame('VR-9', $resCorreo['regla']);
+
+        $descarte = vr8_preparar_registro_descarte(1, $datos['afirmaciones'][0], (string)$resCorreo['regla'], (string)$resCorreo['motivo']);
+        $this->assertSame('VR-9', $descarte['regla_vr']);
+        $this->assertSame('demo.exf-0140@correo-personal.pe', $descarte['valor']);
+
+        $resCelular = vr9_filtrar_correo_o_celular($datos['afirmaciones'][1]);
+        $this->assertFalse($resCelular['ok']);
+        $this->assertSame('VR-9', $resCelular['regla']);
+
+        $resValida = vr9_filtrar_correo_o_celular($datos['afirmaciones'][2]);
+        $this->assertTrue($resValida['ok']);
+        $this->assertNull($resValida['regla']);
+    }
 }

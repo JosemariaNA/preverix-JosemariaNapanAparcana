@@ -240,6 +240,28 @@ try {
                         continue;
                     }
 
+                    // VR-9: Descartar afirmaciones con correo electrónico o número de celular
+                    $resVr9 = vr9_filtrar_correo_o_celular($af);
+                    if (!$resVr9['ok']) {
+                        $guardadoBd = false;
+                        try {
+                            $guardadoBd = vr8_registrar_descarte($pdo, $fuenteId, $af, (string)$resVr9['regla'], (string)$resVr9['motivo']);
+                        } catch (Throwable $e) {
+                            error_log('[PREVERIX Descarte] ' . $e->getMessage());
+                            $avisoDescartes = 'Algunas afirmaciones descartadas no pudieron guardarse en la base de datos.';
+                        }
+                        $descartadas[] = [
+                            'sujeto_tipo' => (string)$af['sujeto_tipo'],
+                            'sujeto'      => (string)$af['sujeto'],
+                            'atributo'    => (string)$af['atributo'],
+                            'valor'       => (string)$af['valor'],
+                            'regla_vr'    => (string)$resVr9['regla'],
+                            'motivo'      => (string)$resVr9['motivo'],
+                            'guardado_bd' => $guardadoBd,
+                        ];
+                        continue;
+                    }
+
                     // VR-3 y VR-4: Evaluar inferencia y asignar estado y vigencia
                     $af = vr3_evaluar_inferencia($af, $textoFuenteInput);
                     $af = vr4_asignar_estado_y_vigencia($af, $fuenteActiva);
@@ -545,6 +567,25 @@ function h(string $valor): string
                     <?php endif; ?>
                 </section>
             </div>
+
+            <section class="tarjeta" aria-labelledby="titulo-json-salida">
+                <details>
+                    <summary id="titulo-json-salida" style="cursor: pointer; font-weight: 600;">
+                        Ver JSON de salida sin editar (para <code>salida_extractor.json</code>)
+                    </summary>
+                    <?php
+                    $jsonSalidaAuditoria = json_encode([
+                        'fuente_id' => $fuenteActiva['id'] ?? null,
+                        'fuente' => $fuenteActiva['autor'] ?? $fuenteActiva['url'] ?? null,
+                        'intentos_gemini' => $intentosGemini,
+                        'raw_extractor' => $datos ?? null,
+                        'aceptadas' => $aceptadas,
+                        'descartadas' => $descartadas,
+                    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                    ?>
+                    <pre id="bloque-json-salida" style="margin-top: 1rem; padding: 1rem; overflow-x: auto; background: #0f172a; color: #e2e8f0; border-radius: 8px; font-size: 0.82rem;"><?= h($jsonSalidaAuditoria !== false ? $jsonSalidaAuditoria : '{}') ?></pre>
+                </details>
+            </section>
         <?php endif; ?>
     </main>
 </body>

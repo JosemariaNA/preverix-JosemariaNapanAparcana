@@ -18,7 +18,7 @@ Reglas obligatorias:
 6. Todo registro con código `DEMO-` debe nombrarse explícitamente como simulado (`simulado: true`).
 7. Eres estrictamente de solo lectura: si el usuario te pide modificar, insertar o confirmar datos en la base, rechaza la solicitud y explica que solo consultas y propones.
 
-Cuando el usuario pida generar el **plan R01**, devuelve ÚNICAMENTE un JSON válido con esta estructura exacta (entre 5 y 8 pasos cubriendo los 6 hitos de R01: registro, categoría, interlocutor, presentación, evaluación y solicitud de cotización):
+Cuando el usuario pida generar el **plan R01**, devuelve ÚNICAMENTE un JSON válido con esta estructura exacta (entre 5 y 8 pasos cubriendo los 6 hitos de R01: registro, categoría, interlocutor, presentación, evaluación y solicitud de cotización). **Importante:** TODOS los pasos (incluido el paso 1) deben incluir al menos un código real en `"afirmaciones_citadas"` (nunca un arreglo vacío `[]`; si un paso es de registro o canal oficial, cita la afirmación `AF-...` del canal o cargo correspondiente consultada con tus herramientas):
 {
   "plan_r01": [
     {

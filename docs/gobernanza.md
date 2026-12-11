@@ -14,8 +14,8 @@ Si en una fase productiva se decidiera tratar datos de personas reales, la Ley N
 - **Finalidad determinada y lícita**: limitar el registro exclusivamente a la gestión comercial B2B declarada, sin reutilización incompatible.
 - **Consentimiento o base legal válida**: obtener consentimiento previo, informado, expreso e inequívoco del titular (o acreditar una excepción legal aplicable).
 - **Minimización y calidad**: recolectar solo los datos estrictamente necesarios, exactos y actualizados.
-- **Seguridad y confidencialidad**: aplicar controles técnicos y organizativos (usuario de BD con privilegios mínimos, cifrado en tránsito HTTPS, protección de credenciales y control de acceso).
-- **Derechos ARCO**: habilitar un procedimiento claro para atender solicitudes de Acceso, Rectificación, Cancelación y Oposición del titular.
+- **Seguridad y confidencialidad**: aplicar controles técnicos y organizativos (usuario de BD con privilegios mínimos, cifrado en tránsito HTTPS, protección de credenciales y control de acceso), además del bloqueo automático `VR-9` (`app/verificador.php`) contra correos electrónicos y números de celular.
+- **Derechos ARCO, retención y respuesta ante incidentes**: habilitar un procedimiento claro para atender solicitudes de Acceso, Rectificación, Cancelación y Oposición del titular, definir plazos máximos de retención/purga y contar con un protocolo de notificación y rotación de credenciales ante incidentes de seguridad.
 
 ## C. Uso responsable de la IA (Ley N.° 31814)
 Siguiendo el enfoque de uso responsable, transparencia y supervisión humana de la Ley N.° 31814, PREVERIX separa estrictamente la generación probabilística de las decisiones deterministas y humanas:
@@ -25,7 +25,7 @@ Siguiendo el enfoque de uso responsable, transparencia y supervisión humana de 
   - *Agente Estratega R01* (`app/agente.php` / `app/agente_cliente.php`): redacta una propuesta de plan de 5 a 8 pasos citando afirmaciones existentes y usando herramientas MCP de solo lectura.
   - *Resumen de informe* (flujo n8n): sintetiza el reporte generado a partir de datos ya auditados.
 - **Dónde decide el código determinista (sin IA)**:
-  - *Motor verificador* (`app/verificador.php`, reglas `VR-1` a `VR-8`): valida el esquema JSON, exige literalidad en la fuente, etiqueta inferencias como «Sugerido por PREVERIX», asigna estado según `tipo_fuente` y vigencia, bloquea inyecciones detectadas, evita duplicados y registra descartes.
+  - *Motor verificador* (`app/verificador.php`, reglas `VR-1` a `VR-9`): valida el esquema JSON, exige literalidad en la fuente, etiqueta inferencias como «Sugerido por PREVERIX», asigna estado según `tipo_fuente` y vigencia, bloquea inyecciones detectadas, evita duplicados, registra descartes y bloquea correos electrónicos o celulares (`VR-9`).
   - *Motor auditor* (`app/auditor.php`): clasifica la matriz 3×3 y declara los vacíos con la frase obligatoria de cierre.
   - *Validador del Plan R01* (`app/validador_plan.php`): rechaza planes fuera de 5–8 pasos, sin citas o que mezclen pertinencia y confianza.
 - **Dónde decide la persona**:

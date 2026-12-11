@@ -557,3 +557,43 @@ function vr8_registrar_descarte(PDO $pdo, ?int $fuente_id, array $afirmacion, st
         ':motivo'    => $registro['motivo'],
     ]);
 }
+
+/**
+ * VR-9: Descarta toda afirmación cuyo `valor` o `texto_literal` contenga
+ * un correo electrónico o un número de celular (INV-8 / Ley N.° 29733).
+ *
+ * @param array<string, mixed> $afirmacion
+ * @return array{ok: bool, regla: ?string, motivo: ?string}
+ */
+function vr9_filtrar_correo_o_celular(array $afirmacion): array
+{
+    $valor = (string)($afirmacion['valor'] ?? '');
+    $textoLiteral = (string)($afirmacion['texto_literal'] ?? '');
+
+    $patronCorreo = '/[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/i';
+    $patronCelular = '/(?:\+?51[\s\-]*)?9(?:[\s\-]*[0-9xX]){8}/';
+
+    if (
+        preg_match($patronCorreo, $valor) === 1
+        || preg_match($patronCorreo, $textoLiteral) === 1
+    ) {
+        return [
+            'ok'     => false,
+            'regla'  => 'VR-9',
+            'motivo' => 'VR-9 (INV-8 / Ley N.° 29733): La afirmación contiene un correo electrónico.',
+        ];
+    }
+
+    if (
+        preg_match($patronCelular, $valor) === 1
+        || preg_match($patronCelular, $textoLiteral) === 1
+    ) {
+        return [
+            'ok'     => false,
+            'regla'  => 'VR-9',
+            'motivo' => 'VR-9 (INV-8 / Ley N.° 29733): La afirmación contiene un número de celular.',
+        ];
+    }
+
+    return ['ok' => true, 'regla' => null, 'motivo' => null];
+}
